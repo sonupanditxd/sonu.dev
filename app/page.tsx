@@ -2,7 +2,6 @@ import { Navigation } from "./components/nav";
 import { Hero } from "./components/home/hero";
 import { About } from "./components/home/about";
 import { Experience } from "./components/home/experience";
-import { Highlights } from "./components/home/highlights";
 import { Skills } from "./components/home/skills";
 import { ContactCard } from "./components/home/contact-card";
 import { WhatIDo } from "./components/home/what-i-do";
@@ -31,7 +30,6 @@ export default function Home() {
 				<About />
 				<WhatIDo />
 				<HowIWork />
-				<Highlights />
 				<Experience />
 				<Skills />
 				<ContactCard />
