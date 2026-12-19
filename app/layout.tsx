@@ -3,8 +3,7 @@ import "../global.css";
 // rehype-pretty-code attributes) so prefetching a project page never preloads
 // a stylesheet the current page does not use.
 import "./projects/[slug]/mdx.css";
-import { Inter } from "@next/font/google";
-import LocalFont from "@next/font/local";
+import { Inter, JetBrains_Mono, Libre_Baskerville } from "next/font/google";
 import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 import { ThemeProvider } from "./components/theme-provider";
@@ -62,14 +61,26 @@ export const metadata: Metadata = {
 	},
 };
 
+// Inter for body text, Libre Baskerville for the name and headings,
+// JetBrains Mono for code-like details. All self-hosted by next/font.
 const inter = Inter({
 	subsets: ["latin"],
+	display: "swap",
 	variable: "--font-inter",
 });
 
-const calSans = LocalFont({
-	src: "../public/fonts/CalSans-SemiBold.ttf",
-	variable: "--font-calsans",
+const serif = Libre_Baskerville({
+	subsets: ["latin"],
+	weight: ["400", "700"],
+	style: ["normal", "italic"],
+	display: "swap",
+	variable: "--font-serif",
+});
+
+const mono = JetBrains_Mono({
+	subsets: ["latin"],
+	display: "swap",
+	variable: "--font-mono",
 });
 
 export default function RootLayout({
@@ -80,7 +91,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={[inter.variable, calSans.variable].join(" ")}
+			className={[inter.variable, serif.variable, mono.variable].join(" ")}
 			suppressHydrationWarning
 		>
 			<body

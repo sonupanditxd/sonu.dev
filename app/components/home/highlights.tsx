@@ -23,7 +23,7 @@ export function Highlights() {
 								{item.detail}
 							</span>
 						</dt>
-						<dd className="order-1 font-display text-3xl sm:text-4xl tracking-tight text-zinc-950 dark:text-zinc-50">
+						<dd className="order-1 text-3xl font-semibold tracking-tight sm:text-4xl text-zinc-950 dark:text-zinc-50">
 							{item.value}
 						</dd>
 					</div>

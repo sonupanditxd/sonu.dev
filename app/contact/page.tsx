@@ -32,7 +32,7 @@ export default function ContactPage() {
 			<Navigation />
 			<main className="flex flex-1 flex-col justify-center w-full px-6 pt-20 pb-16 mx-auto max-w-7xl lg:px-8 md:pt-24 lg:pt-32">
 				<div className="max-w-2xl mb-10 md:mb-16">
-					<h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-100">
+					<h1 className="text-3xl font-bold text-zinc-950 sm:text-4xl dark:text-zinc-100">
 						Contact
 					</h1>
 					<p className="mt-4 text-zinc-600 dark:text-zinc-400">
@@ -60,7 +60,7 @@ export default function ContactPage() {
 										{icons[s.label]}
 									</span>
 									<div className="z-10 flex w-full min-w-0 flex-col items-center">
-										<span className="max-w-full text-center [overflow-wrap:anywhere] text-lg lg:text-xl font-medium duration-150 text-zinc-900 group-hover:text-black dark:text-zinc-200 dark:group-hover:text-white font-display">
+										<span className="max-w-full text-center [overflow-wrap:anywhere] text-lg lg:text-xl font-medium duration-150 text-zinc-900 group-hover:text-black dark:text-zinc-200 dark:group-hover:text-white">
 											{withBreakBeforeAt(s.handle)}
 										</span>
 										<span className="mt-4 text-sm text-center duration-1000 text-zinc-600 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-200">
