@@ -31,7 +31,9 @@ module.exports = {
 			},
 			fontFamily: {
 				sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
-				display: ["var(--font-calsans)"],
+				display: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
+				serif: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
+				mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
 			},
 			backgroundImage: {
 				"gradient-radial":

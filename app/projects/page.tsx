@@ -26,10 +26,14 @@ export default async function ProjectsPage() {
 	}, {} as Record<string, number>);
 
 	const featured = allProjects.find(
+		(project) => project.slug === "erpnext_quickbooks_sync",
+	)!;
+	const top2 = allProjects.find(
+		(project) => project.slug === "emr_erpnext_integration",
+	)!;
+	const top3 = allProjects.find(
 		(project) => project.slug === "meeting_ai_assitant",
 	)!;
-	const top2 = allProjects.find((project) => project.slug === "portflio")!;
-	const top3 = allProjects.find((project) => project.slug === "distrubuted")!;
 	const sorted = allProjects
 		.filter((p) => p.published)
 		.filter(
@@ -49,7 +53,7 @@ export default async function ProjectsPage() {
 			<Navigation />
 			<div className="px-6 pt-20 mx-auto space-y-8 max-w-7xl lg:px-8 md:space-y-16 md:pt-24 lg:pt-32">
 				<div className="max-w-2xl mx-auto lg:mx-0">
-					<h2 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-100">
+					<h2 className="text-3xl font-bold text-zinc-950 sm:text-4xl dark:text-zinc-100">
 						Projects
 					</h2>
 					<p className="mt-4 text-zinc-600 dark:text-zinc-400">

@@ -1,13 +1,16 @@
 import "../global.css";
-import { Inter } from "@next/font/google";
-import LocalFont from "@next/font/local";
+// Code-block styles for project write-ups. Loaded globally (rules are scoped to
+// rehype-pretty-code attributes) so prefetching a project page never preloads
+// a stylesheet the current page does not use.
+import "./projects/[slug]/mdx.css";
+import { Inter, JetBrains_Mono, Libre_Baskerville } from "next/font/google";
 import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 import { ThemeProvider } from "./components/theme-provider";
 import { profile } from "./data/profile";
 
-const title = `${profile.name} — Software Engineer (Frappe / ERPNext)`;
-const description = `${profile.headline}. ${profile.currentRole.title} at ${profile.currentRole.company}.`;
+const title = `${profile.name} — Software Developer`;
+const description = profile.description;
 
 export const metadata: Metadata = {
 	metadataBase: new URL(profile.siteUrl),
@@ -58,14 +61,26 @@ export const metadata: Metadata = {
 	},
 };
 
+// Inter for body text, Libre Baskerville for the name and headings,
+// JetBrains Mono for code-like details. All self-hosted by next/font.
 const inter = Inter({
 	subsets: ["latin"],
+	display: "swap",
 	variable: "--font-inter",
 });
 
-const calSans = LocalFont({
-	src: "../public/fonts/CalSans-SemiBold.ttf",
-	variable: "--font-calsans",
+const serif = Libre_Baskerville({
+	subsets: ["latin"],
+	weight: ["400", "700"],
+	style: ["normal", "italic"],
+	display: "swap",
+	variable: "--font-serif",
+});
+
+const mono = JetBrains_Mono({
+	subsets: ["latin"],
+	display: "swap",
+	variable: "--font-mono",
 });
 
 export default function RootLayout({
@@ -76,18 +91,16 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={[inter.variable, calSans.variable].join(" ")}
+			className={[inter.variable, serif.variable, mono.variable].join(" ")}
 			suppressHydrationWarning
 		>
-			<head>
-				<Analytics />
-			</head>
 			<body
 				className={`bg-zinc-50 text-zinc-900 antialiased dark:bg-black dark:text-zinc-100 ${
 					process.env.NODE_ENV === "development" ? "debug-screens" : ""
 				}`}
 			>
 				<ThemeProvider>{children}</ThemeProvider>
+				<Analytics />
 			</body>
 		</html>
 	);

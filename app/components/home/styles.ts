@@ -27,7 +27,7 @@ export const sectionClass =
 	"mx-auto w-full max-w-5xl scroll-mt-24 px-6 pt-20 lg:px-8 sm:pt-24";
 
 export const sectionTitleClass =
-	"font-display text-2xl tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-100";
+	"font-display text-2xl text-zinc-950 sm:text-3xl dark:text-zinc-100";
 
 /** Body copy colour: AA on both backgrounds (zinc-600 on zinc-50, zinc-400 on black). */
 export const bodyText = "text-zinc-600 dark:text-zinc-400";

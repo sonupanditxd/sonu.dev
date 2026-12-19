@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allProjects } from "contentlayer/generated";
 import { Mdx } from "@/app/components/mdx";
+import { profile } from "@/app/data/profile";
 import { Header } from "./header";
-import "./mdx.css";
 import { ReportView } from "./view";
 import { Redis } from "@upstash/redis";
 
@@ -28,11 +28,17 @@ export async function generateStaticParams(): Promise<Props["params"][]> {
 		}));
 }
 
+/** Only published projects have public pages; anything else is a 404. */
+function findPublished(slug: string) {
+	return allProjects.find((p) => p.slug === slug && p.published);
+}
+
 export function generateMetadata({ params }: Props): Metadata {
-	const project = allProjects.find((p) => p.slug === params.slug);
+	const project = findPublished(params.slug);
 	if (!project) return {};
 	return {
-		title: project.title,
+		// Absolute: the projects layout's string title stops the root template.
+		title: { absolute: `${project.title} | ${profile.name}` },
 		description: project.description,
 		alternates: { canonical: `/projects/${project.slug}` },
 	};
@@ -40,7 +46,7 @@ export function generateMetadata({ params }: Props): Metadata {
 
 export default async function PostPage({ params }: Props) {
 	const slug = params?.slug;
-	const project = allProjects.find((project) => project.slug === slug);
+	const project = findPublished(slug);
 
 	if (!project) {
 		notFound();

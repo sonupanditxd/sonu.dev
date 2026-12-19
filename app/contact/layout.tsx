@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Contact",
-	description: "How to reach Sonu Kumar: email, GitHub and X.",
+	description: "How to reach Sonu Kumar: email, GitHub, LinkedIn and X.",
 	alternates: { canonical: "/contact" },
 };
 

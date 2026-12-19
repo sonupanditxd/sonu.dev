@@ -8,7 +8,7 @@ Built with [Next.js 13](https://nextjs.org/) (App Router), [Tailwind CSS](https:
 
 | Route              | What it is                                                                  |
 | ------------------ | --------------------------------------------------------------------------- |
-| `/`                | Home: hero, about, highlights, experience, skills, education, contact, CV   |
+| `/`                | Home: hero, about, services, process, highlights, experience, skills, contact |
 | `/projects`        | Project list from `content/projects/*.mdx`, with view counts from Redis     |
 | `/projects/[slug]` | Project write-up (MDX); each visit is counted via `pages/api/incr.ts`       |
 | `/contact`         | Email, GitHub and X links                                                   |
@@ -28,14 +28,12 @@ app/
   sitemap.ts, robots.ts  SEO routes
 content/projects/        Project write-ups (MDX, via Contentlayer)
 pages/api/incr.ts        Edge function that increments project view counts
-public/sonu_kumar.pdf    CV linked from the site
 ```
 
 ## Editing content
 
-- **Profile, highlights, experience, skills, education:** edit `app/data/profile.ts`. The current role (title and company) is the `currentRole` field.
+- **Hero, services, process, highlights, experience, skills, freelance hours:** edit `app/data/profile.ts`. The current role (title and company) is the `currentRole` field.
 - **Projects:** add or edit an `.mdx` file in `content/projects/`. Set `published: true` in the frontmatter to list it.
-- **CV:** replace `public/sonu_kumar.pdf`.
 - **Social preview image:** `public/og.png` (1200×630).
 
 ## Running locally
