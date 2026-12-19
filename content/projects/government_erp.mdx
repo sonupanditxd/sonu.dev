@@ -1,0 +1,25 @@
+---
+title: Central Government ERP (PSU)
+description: ERP software for a central government ministry, built for more than 8,000 people using it at the same time, with automated payroll, pay fixation for 1,500+ employees and tools for tax and lease accounting.
+date: "2025-12-01"
+published: true
+---
+
+## The problem
+
+A central government ministry needed ERP software that more than 8,000 people could use at the same time and that would pass central-level audits. Paying staff correctly was the hard part. Each person’s perks depend on which policy applies to them, salaries are often split across projects, and pay has to be worked out again after every promotion or increment, including backdated amounts and foreign allowances.
+
+## What I did
+
+I worked full-time on this one project at Cyfuture. I designed and deployed the software, and automated payroll from start to finish: spotting which perks policy applies to each person, through to splitting salaries across projects. I built a Pay Fixation system that works out new pay after promotions and increments, including backdated amounts and foreign allowances. I also built:
+
+- Multi-currency property management following Ind AS 116, the accounting standard for leases, with automatic lease schedules, depreciation and rent checks
+- Reconciliation and reporting tools for TDS and GST tax compliance, income and expenditure, and ageing (how long amounts have been outstanding), with interactive dashboards that handle 1,000+ records at once
+
+When the database (MariaDB) struggled with large volumes of data, I tuned its queries and settings.
+
+## What changed
+
+The software runs for more than 8,000 people at the same time and passed central-level audits. Automated payroll cut manual effort by 80% without losing accuracy, Pay Fixation covers more than 1,500 employees, and the tuned database queries run up to 100× faster.
+
+**Stack:** Python, Frappe, ERPNext, JavaScript, MariaDB
