@@ -10,10 +10,10 @@ export const revalidate = 60;
 export default async function ExperiencePage() {
   // Fetch page views from Redis
   const pageKey = ["pageviews", "experience"].join(":");
-  const views = (await redis.get<number>(pageKey)) ?? 0;
+  const views = (await redis.get<number>(pageKey).catch(() => null)) ?? 0;
 
   // Increment view count in Redis
-  await redis.incr(pageKey);
+  await redis.incr(pageKey).catch(() => undefined);
 
   return <ExperienceClient views={views} />;
 }

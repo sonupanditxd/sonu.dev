@@ -11,12 +11,15 @@ const redis = Redis.fromEnv();
 
 export const revalidate = 60;
 export default async function ProjectsPage() {
-  const views = (
-    await redis.mget<number[]>(
+  // Fail soft: if Redis is unreachable or not configured (e.g. local builds),
+  // render 0 views instead of failing the page.
+  const counts = await redis
+    .mget<(number | null)[]>(
       ...allProjects.map((p) => ["pageviews", "projects", p.slug].join(":")),
     )
-  ).reduce((acc, v, i) => {
-    acc[allProjects[i].slug] = v ?? 0;
+    .catch(() => [] as (number | null)[]);
+  const views = allProjects.reduce((acc, p, i) => {
+    acc[p.slug] = counts[i] ?? 0;
     return acc;
   }, {} as Record<string, number>);
 

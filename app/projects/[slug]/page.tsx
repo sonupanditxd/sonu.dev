@@ -32,8 +32,11 @@ export default async function PostPage({ params }: Props) {
     notFound();
   }
 
+  // Fail soft: show 0 views if Redis is unreachable or not configured.
   const views =
-    (await redis.get<number>(["pageviews", "projects", slug].join(":"))) ?? 0;
+    (await redis
+      .get<number>(["pageviews", "projects", slug].join(":"))
+      .catch(() => null)) ?? 0;
 
   return (
     <div className="bg-zinc-50 min-h-screen">
