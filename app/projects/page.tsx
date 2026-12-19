@@ -26,10 +26,14 @@ export default async function ProjectsPage() {
 	}, {} as Record<string, number>);
 
 	const featured = allProjects.find(
+		(project) => project.slug === "erpnext_quickbooks_sync",
+	)!;
+	const top2 = allProjects.find(
+		(project) => project.slug === "emr_erpnext_integration",
+	)!;
+	const top3 = allProjects.find(
 		(project) => project.slug === "meeting_ai_assitant",
 	)!;
-	const top2 = allProjects.find((project) => project.slug === "portflio")!;
-	const top3 = allProjects.find((project) => project.slug === "distrubuted")!;
 	const sorted = allProjects
 		.filter((p) => p.published)
 		.filter(
