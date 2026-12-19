@@ -234,6 +234,12 @@ export const skills: string[] = [
 	"PostgreSQL",
 ];
 
+// Shown under the skill chips: what I'm learning and where it's taking my work.
+export const skillsNote = {
+	lead: "Now learning: AI agents and automation.",
+	body: "I’m growing into an AI-enabled engineer: one person using AI to ship agency-sized work. I automate your business, then turn its data into forecasts for your niche.",
+};
+
 export type Service = { title: string; body: string };
 
 export const services: Service[] = [
