@@ -1,5 +1,5 @@
-import { skills } from "@/app/data/profile";
-import { chipClass, sectionClass, sectionTitleClass } from "./styles";
+import { skills, skillsNote } from "@/app/data/profile";
+import { bodyText, chipClass, sectionClass, sectionTitleClass } from "./styles";
 
 export function Skills() {
 	return (
@@ -18,6 +18,12 @@ export function Skills() {
 					</li>
 				))}
 			</ul>
+			<p className={`mt-6 max-w-2xl text-lg leading-relaxed ${bodyText}`}>
+				<span className="text-zinc-900 dark:text-zinc-100">
+					{skillsNote.lead}
+				</span>{" "}
+				{skillsNote.body}
+			</p>
 		</section>
 	);
 }
