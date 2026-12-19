@@ -28,8 +28,13 @@ export async function generateStaticParams(): Promise<Props["params"][]> {
 		}));
 }
 
+/** Only published projects have public pages; anything else is a 404. */
+function findPublished(slug: string) {
+	return allProjects.find((p) => p.slug === slug && p.published);
+}
+
 export function generateMetadata({ params }: Props): Metadata {
-	const project = allProjects.find((p) => p.slug === params.slug);
+	const project = findPublished(params.slug);
 	if (!project) return {};
 	return {
 		title: project.title,
@@ -40,7 +45,7 @@ export function generateMetadata({ params }: Props): Metadata {
 
 export default async function PostPage({ params }: Props) {
 	const slug = params?.slug;
-	const project = allProjects.find((project) => project.slug === slug);
+	const project = findPublished(slug);
 
 	if (!project) {
 		notFound();
