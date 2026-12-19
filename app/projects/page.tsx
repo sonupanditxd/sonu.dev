@@ -7,17 +7,19 @@ import { Article } from "./article";
 import { Redis } from "@upstash/redis";
 import { Eye } from "lucide-react";
 
+const redisConfigured = Boolean(
+  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN,
+);
 const redis = Redis.fromEnv();
 
 export const revalidate = 60;
 export default async function ProjectsPage() {
-  // Fail soft: if Redis is unreachable or not configured (e.g. local builds),
-  // render 0 views instead of failing the page.
-  const counts = await redis
-    .mget<(number | null)[]>(
-      ...allProjects.map((p) => ["pageviews", "projects", p.slug].join(":")),
-    )
-    .catch(() => [] as (number | null)[]);
+  // Skip Redis when it isn't configured (e.g. local builds) and show 0 views.
+  const counts = redisConfigured
+    ? await redis.mget<(number | null)[]>(
+        ...allProjects.map((p) => ["pageviews", "projects", p.slug].join(":")),
+      )
+    : [];
   const views = allProjects.reduce((acc, p, i) => {
     acc[p.slug] = counts[i] ?? 0;
     return acc;

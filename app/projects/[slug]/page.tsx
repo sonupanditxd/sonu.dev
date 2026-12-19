@@ -14,6 +14,9 @@ type Props = {
   };
 };
 
+const redisConfigured = Boolean(
+  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN,
+);
 const redis = Redis.fromEnv();
 
 export async function generateStaticParams(): Promise<Props["params"][]> {
@@ -32,11 +35,10 @@ export default async function PostPage({ params }: Props) {
     notFound();
   }
 
-  // Fail soft: show 0 views if Redis is unreachable or not configured.
-  const views =
-    (await redis
-      .get<number>(["pageviews", "projects", slug].join(":"))
-      .catch(() => null)) ?? 0;
+  // Skip Redis when it isn't configured (e.g. local builds) and show 0 views.
+  const views = redisConfigured
+    ? (await redis.get<number>(["pageviews", "projects", slug].join(":"))) ?? 0
+    : 0;
 
   return (
     <div className="bg-zinc-50 min-h-screen">
