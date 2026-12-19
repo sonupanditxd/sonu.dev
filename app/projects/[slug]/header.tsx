@@ -49,13 +49,13 @@ export const Header: React.FC<Props> = ({ project, views }) => {
 	return (
 		<header
 			ref={ref}
-			className="relative isolate overflow-hidden bg-gradient-to-tl from-zinc-100 via-white to-zinc-200 dark:from-black dark:via-zinc-900 dark:to-black"
+			className="relative isolate overflow-hidden bg-gradient-to-tl from-[#f6f0d0] via-[#fffef4] to-[#efe7c3] dark:from-night dark:via-zinc-900 dark:to-night"
 		>
 			<div
 				className={`fixed inset-x-0 top-0 z-50 backdrop-blur lg:backdrop-blur-none duration-200 border-b lg:bg-transparent ${
 					isIntersecting
 						? "bg-zinc-900/0 border-transparent"
-						: "bg-white/70 border-zinc-200 lg:border-transparent dark:bg-black/40 dark:border-zinc-800"
+						: "bg-white/70 border-zinc-200 lg:border-transparent dark:bg-night/40 dark:border-zinc-800"
 				}`}
 			>
 				<div className="container flex flex-row-reverse items-center justify-between p-6 mx-auto">

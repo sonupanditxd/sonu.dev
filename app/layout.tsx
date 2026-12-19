@@ -3,7 +3,12 @@ import "../global.css";
 // rehype-pretty-code attributes) so prefetching a project page never preloads
 // a stylesheet the current page does not use.
 import "./projects/[slug]/mdx.css";
-import { Inter, JetBrains_Mono, Libre_Baskerville } from "next/font/google";
+import {
+	Inter,
+	JetBrains_Mono,
+	Libre_Baskerville,
+	Neuton,
+} from "next/font/google";
 import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 import { ThemeProvider } from "./components/theme-provider";
@@ -53,16 +58,25 @@ export const metadata: Metadata = {
 		},
 	},
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#fafafa" },
-		{ media: "(prefers-color-scheme: dark)", color: "#000000" },
+		{ media: "(prefers-color-scheme: light)", color: "#fffce7" },
+		{ media: "(prefers-color-scheme: dark)", color: "#141414" },
 	],
 	icons: {
 		shortcut: "/favicon.png",
 	},
 };
 
-// Inter for body text, Libre Baskerville for the name and headings,
-// JetBrains Mono for code-like details. All self-hosted by next/font.
+// Neuton for body text, Libre Baskerville for the name and headings,
+// JetBrains Mono for code-like details and Inter for the experience
+// designations. All self-hosted by next/font.
+const text = Neuton({
+	subsets: ["latin"],
+	weight: ["400", "700"],
+	style: ["normal", "italic"],
+	display: "swap",
+	variable: "--font-text",
+});
+
 const inter = Inter({
 	subsets: ["latin"],
 	display: "swap",
@@ -91,11 +105,16 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={[inter.variable, serif.variable, mono.variable].join(" ")}
+			className={[
+				text.variable,
+				inter.variable,
+				serif.variable,
+				mono.variable,
+			].join(" ")}
 			suppressHydrationWarning
 		>
 			<body
-				className={`bg-zinc-50 text-zinc-900 antialiased dark:bg-black dark:text-zinc-100 ${
+				className={`bg-paper text-zinc-900 antialiased dark:bg-night dark:text-zinc-200 ${
 					process.env.NODE_ENV === "development" ? "debug-screens" : ""
 				}`}
 			>

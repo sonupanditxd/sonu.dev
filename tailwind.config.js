@@ -30,10 +30,17 @@ module.exports = {
 				},
 			},
 			fontFamily: {
-				sans: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
+				sans: ["var(--font-text)", ...defaultTheme.fontFamily.serif],
+				inter: ["var(--font-inter)", ...defaultTheme.fontFamily.sans],
 				display: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
 				serif: ["var(--font-serif)", ...defaultTheme.fontFamily.serif],
 				mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
+			},
+			colors: {
+				// Page backgrounds: warm paper in light mode, soft charcoal in dark
+				// mode, both gentler than pure white and black.
+				paper: "#fffce7",
+				night: "#141414",
 			},
 			backgroundImage: {
 				"gradient-radial":

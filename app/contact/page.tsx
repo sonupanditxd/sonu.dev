@@ -8,6 +8,7 @@ import { profile, type SocialLink } from "../data/profile";
 
 const icons: Record<SocialLink["label"], ReactNode> = {
 	GitHub: <Github size={20} aria-hidden="true" />,
+	"GitHub (work)": <Github size={20} aria-hidden="true" />,
 	LinkedIn: <Linkedin size={20} aria-hidden="true" />,
 	X: <XIcon size={18} />,
 	Email: <Mail size={20} aria-hidden="true" />,
@@ -28,7 +29,7 @@ function withBreakBeforeAt(handle: string) {
 
 export default function ContactPage() {
 	return (
-		<div className="flex min-h-screen flex-col bg-gradient-to-tl from-zinc-50 via-zinc-100 to-zinc-50 dark:from-zinc-900/0 dark:via-zinc-900 dark:to-zinc-900/0">
+		<div className="flex min-h-screen flex-col bg-gradient-to-tl from-paper via-[#f6f0d0] to-paper dark:from-zinc-900/0 dark:via-zinc-900 dark:to-zinc-900/0">
 			<Navigation />
 			<main className="flex flex-1 flex-col justify-center w-full px-6 pt-20 pb-16 mx-auto max-w-7xl lg:px-8 md:pt-24 lg:pt-32">
 				<div className="max-w-2xl mb-10 md:mb-16">
@@ -40,7 +41,7 @@ export default function ContactPage() {
 						and X.
 					</p>
 				</div>
-				<div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 lg:gap-10">
+				<div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
 					{profile.socials.map((s) => {
 						const external = s.href.startsWith("http");
 						return (

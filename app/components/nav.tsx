@@ -12,7 +12,7 @@ const navLinks = [
 ] as const;
 
 const focusRing =
-	"rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 dark:focus-visible:ring-zinc-200 dark:focus-visible:ring-offset-black";
+	"rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:focus-visible:ring-zinc-200 dark:focus-visible:ring-offset-night";
 
 function isActive(pathname: string | null, href: string): boolean {
 	if (!pathname) return false;
@@ -51,7 +51,7 @@ export const Navigation: React.FC = () => {
 				className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur duration-200 ${
 					isIntersecting && !menuOpen
 						? "border-transparent bg-zinc-900/0"
-						: "border-zinc-200 bg-zinc-50/85 dark:border-zinc-800 dark:bg-zinc-900/80"
+						: "border-zinc-200 bg-paper/85 dark:border-zinc-800 dark:bg-zinc-900/80"
 				}`}
 			>
 				<nav

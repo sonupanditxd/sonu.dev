@@ -11,6 +11,25 @@
 	html.dark {
 		color-scheme: dark;
 	}
+	/* Body text is Neuton, which has a small x-height: scale it up to read like
+	   a normal text face at the same font-size. Fonts with their own sizing
+	   (headings, mono details, Inter designations) opt out. */
+	body {
+		font-size-adjust: 0.5;
+	}
+	h1,
+	h2,
+	h3,
+	pre,
+	code,
+	kbd,
+	samp,
+	.font-display,
+	.font-serif,
+	.font-mono,
+	.font-inter {
+		font-size-adjust: none;
+	}
 	/* Headings use the serif on every page, including project write-ups. */
 	h1,
 	h2,
