@@ -1,8 +1,13 @@
 "use client";
-import { ArrowLeft, Eye, Github, Twitter } from "lucide-react";
+import { ArrowLeft, Eye, Github } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/app/components/theme-toggle";
+import { XIcon } from "@/app/components/x-icon";
+import { profile } from "@/app/data/profile";
+
+const socialHref = (label: "X" | "GitHub") =>
+	profile.socials.find((s) => s.label === label)?.href ?? "";
 
 type Props = {
 	project: {
@@ -69,17 +74,29 @@ export const Header: React.FC<Props> = ({ project, views }) => {
 								views,
 							)}
 						</span>
-						<Link target="_blank" href="https://x.com/SonuKum29372459">
-							<Twitter
-								className={`w-6 h-6 duration-200 hover:font-medium ${
+						<Link
+							target="_blank"
+							rel="noopener noreferrer"
+							href={socialHref("X")}
+							aria-label="X"
+						>
+							<XIcon
+								size={22}
+								className={`w-5 h-5 duration-200 hover:font-medium ${
 									isIntersecting
 										? "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
 										: "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
 								} `}
 							/>
 						</Link>
-						<Link target="_blank" href="https://github.com/sonupanditxd">
+						<Link
+							target="_blank"
+							rel="noopener noreferrer"
+							href={socialHref("GitHub")}
+							aria-label="GitHub"
+						>
 							<Github
+								aria-hidden="true"
 								className={`w-6 h-6 duration-200 hover:font-medium ${
 									isIntersecting
 										? "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
@@ -91,13 +108,14 @@ export const Header: React.FC<Props> = ({ project, views }) => {
 
 					<Link
 						href="/projects"
+						aria-label="Back to projects"
 						className={`duration-200 hover:font-medium ${
 							isIntersecting
 								? "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
 								: "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
 						} `}
 					>
-						<ArrowLeft className="w-6 h-6 " />
+						<ArrowLeft aria-hidden="true" className="w-6 h-6" />
 					</Link>
 				</div>
 			</div>
