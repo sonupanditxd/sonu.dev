@@ -19,11 +19,8 @@ export const Navigation: React.FC = () => {
 	}, []);
 
 	const navLinks = [
-		{ href: "/experience", label: "Experience" },
 		{ href: "/projects", label: "Projects" },
 		{ href: "/contact", label: "Contact" },
-		{ href: "/skills", label: "Technical Skills" },
-		{ href: "/resume", label: "Resume" }
 	];
 
 	return (

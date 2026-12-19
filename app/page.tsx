@@ -4,12 +4,8 @@ import Particles from "./components/particles";
 import About from "./components/about";
 
 const navigation = [
-  { name: "Experience", href: "/experience" },
   { name: "Projects", href: "/projects" },
-  { name: "Skills", href: "/skills" },
-  // { name: "Blog", href: "/blogs" },
   { name: "Contact", href: "/contact" },
-  { name: "Resume", href: "/resume" },
 ];
 
 export default function Home() {
