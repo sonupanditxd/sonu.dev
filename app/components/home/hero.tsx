@@ -19,11 +19,11 @@ export function Hero() {
 					>
 						{profile.name}
 					</h1>
-					<p className="mt-6 text-lg font-medium text-zinc-200 sm:text-xl">
-						{profile.currentRole} @ {profile.company}
+					<p className="mt-6 text-balance text-lg font-medium leading-snug text-zinc-200 sm:text-xl">
+						{profile.headline}
 					</p>
-					<p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-						{profile.positioning}
+					<p className="mt-3 text-base text-zinc-400">
+						{profile.currentRole.title} @ {profile.currentRole.company}
 					</p>
 					<div className="mt-10 flex flex-wrap gap-3">
 						<Link href="/projects" className={buttonClass("primary")}>

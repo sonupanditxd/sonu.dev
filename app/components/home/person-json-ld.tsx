@@ -1,8 +1,5 @@
 import { education, profile } from "@/app/data/profile";
 
-/** True once the owner has replaced a "[PLACEHOLDER]" value. */
-const isFilled = (value: string) => !/^\[.*\]$/.test(value.trim());
-
 export function PersonJsonLd() {
 	const data = {
 		"@context": "https://schema.org",
@@ -10,12 +7,9 @@ export function PersonJsonLd() {
 		name: profile.name,
 		url: profile.siteUrl,
 		image: `${profile.siteUrl}${profile.photo.src}`,
-		description: profile.positioning,
-		...(isFilled(profile.currentRole) ? { jobTitle: profile.currentRole } : {}),
-		...(isFilled(profile.company)
-			? { worksFor: { "@type": "Organization", name: profile.company } }
-			: {}),
-		homeLocation: { "@type": "Place", name: profile.location },
+		description: profile.headline,
+		jobTitle: profile.currentRole.title,
+		worksFor: { "@type": "Organization", name: profile.currentRole.company },
 		alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
 		sameAs: profile.socials
 			.filter((s) => s.href.startsWith("https://"))

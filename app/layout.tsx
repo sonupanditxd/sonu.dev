@@ -5,9 +5,8 @@ import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 import { profile } from "./data/profile";
 
-const title = `${profile.name} - ${profile.currentRole}`;
-const description =
-	"Sonu Kumar builds applied-AI and backend systems: RAG-based knowledge platforms, FastAPI microservices and enterprise ERP for government PSU clients.";
+const title = `${profile.name} — Software Engineer (Frappe / ERPNext)`;
+const description = `${profile.headline}. ${profile.currentRole.title} at ${profile.currentRole.company}.`;
 
 export const metadata: Metadata = {
 	metadataBase: new URL(profile.siteUrl),
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
 				url: "/og.png",
 				width: 1200,
 				height: 630,
-				alt: `${profile.name}: applied-AI and backend systems`,
+				alt: title,
 			},
 		],
 		locale: "en_US",

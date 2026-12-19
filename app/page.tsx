@@ -2,7 +2,9 @@ import { Navigation } from "./components/nav";
 import { Hero } from "./components/home/hero";
 import { About } from "./components/home/about";
 import { Experience } from "./components/home/experience";
+import { Highlights } from "./components/home/highlights";
 import { Skills } from "./components/home/skills";
+import { Education } from "./components/home/education";
 import { ContactCta } from "./components/home/contact-cta";
 import { Footer } from "./components/home/footer";
 import { PersonJsonLd } from "./components/home/person-json-ld";
@@ -26,8 +28,10 @@ export default function Home() {
 			<main id="main">
 				<Hero />
 				<About />
+				<Highlights />
 				<Experience />
 				<Skills />
+				<Education />
 				<ContactCta />
 			</main>
 			<Footer />

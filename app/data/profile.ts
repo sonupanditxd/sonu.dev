@@ -1,23 +1,18 @@
 // Single source of truth for the home page content.
-// Consolidated from the former /experience, /skills and /resume pages and
-// app/components/about.tsx. Where those disagreed, values follow
-// the old app/experience/data/experiences.ts.
+// Older-role details come from the former app/experience/data/experiences.ts.
 
 export type SocialLink = {
-	label: "GitHub" | "LinkedIn" | "X (Twitter)" | "Email";
+	label: "GitHub" | "LinkedIn" | "X" | "Email";
 	href: string;
 	handle: string;
 };
 
 export type Profile = {
 	name: string;
-	/** Shown in the hero as "<currentRole> @ <company>". */
-	currentRole: string;
-	company: string;
-	companyUrl?: string;
-	positioning: string;
-	summary: string[];
-	location: string;
+	headline: string;
+	/** Current role. Kept in one place so it can be changed later. */
+	currentRole: { title: string; company: string };
+	about: string;
 	email: string;
 	cvPath: string;
 	photo: { src: string; alt: string };
@@ -26,44 +21,33 @@ export type Profile = {
 	socials: SocialLink[];
 };
 
+export type DatePoint = {
+	/** ISO year-month for <time dateTime>; omitted while still a placeholder. */
+	iso?: string;
+	label: string;
+};
+
 export type Experience = {
 	role: string;
 	company: string;
-	location: string;
-	/** ISO year-month (for <time dateTime>) plus display label. */
-	start: { iso: string; label: string };
+	start: DatePoint;
 	/** Undefined while this is the current role. */
-	end?: { iso: string; label: string };
-	type: string;
-	summary: string;
+	end?: DatePoint;
 	highlights: string[];
 	tech: string[];
 };
 
-export type SkillGroup = {
-	category:
-		| "Languages"
-		| "Backend & Frameworks"
-		| "AI / LLM"
-		| "Data & Infra"
-		| "ERP";
-	skills: string[];
-};
+export type Highlight = { value: string; label: string; detail: string };
+
+export type SkillGroup = { category: string; skills: string[] };
 
 export const profile: Profile = {
 	name: "Sonu Kumar",
-	// TODO(owner): fill in. Use "Senior Software Engineer" only once confirmed.
-	currentRole: "[CURRENT ROLE]",
-	company: "[COMPANY]",
-	positioning:
-		"I build applied-AI and backend systems: RAG platforms, FastAPI microservices and enterprise ERP for government PSU clients.",
-	summary: [
-		"I design and build backend and applied-AI systems for enterprise clients. Most recently I led development of a RAG-based enterprise knowledge platform on LangChain, Qdrant and LLM APIs, built as modular FastAPI microservices.",
-		"I also architected and deployed ERP solutions on Frappe and ERPNext that serve 4,000+ users at government PSU clients, including payroll with bulk arrear processing, GST compliance reporting and Ind AS 116 compliant property management.",
-		"Before that I built the middleware between ERPNext and Zoho, and integrated WhatsApp Business, Shopify, Unicommerce and DocuSign into automated, event-driven workflows.",
-		"I care about systems that hold up in production: clear service boundaries, well-indexed queries and workflows you can monitor.",
-	],
-	location: "Noida, India",
+	headline:
+		"Software Engineer · Frappe / ERPNext · Accounting integrations and AI-assisted engineering",
+	currentRole: { title: "ERPNext Developer", company: "8848 Digital LLP" },
+	about:
+		"I'm a Frappe/ERPNext engineer at 8848 Digital LLP, where I build integrations and accounting modules for clients in healthcare, jewellery and bullion, e-commerce and logistics. In 2026 I logged over 1,800 hours across 12 projects. My largest was an end-to-end EMR ↔ ERPNext accounting integration that I took from analysis to production and then handed over to new team members. I also designed and directed a two-way ERPNext ↔ QuickBooks Online sync covering sales, purchases, banking, multi-currency and US sales tax, backed by 797 tests, a balance check across both systems, and a go-live runbook with rollback. I like hard data problems: reconciling every balance, tracing every mismatch to its root cause, and making failures visible instead of silent.",
 	email: "sonukumarcode@gmail.com",
 	cvPath: "/sonu_kumar.pdf",
 	photo: { src: "/profile.jpeg", alt: "Portrait of Sonu Kumar" },
@@ -72,8 +56,8 @@ export const profile: Profile = {
 	socials: [
 		{
 			label: "GitHub",
-			href: "https://github.com/Sonupandit9693",
-			handle: "Sonupandit9693",
+			href: "https://github.com/sonupanditxd",
+			handle: "sonupanditxd",
 		},
 		{
 			label: "LinkedIn",
@@ -81,7 +65,7 @@ export const profile: Profile = {
 			handle: "sonukumarpandit",
 		},
 		{
-			label: "X (Twitter)",
+			label: "X",
 			href: "https://x.com/SonuKum29372459",
 			handle: "@SonuKum29372459",
 		},
@@ -93,20 +77,65 @@ export const profile: Profile = {
 	],
 };
 
+export const highlights: Highlight[] = [
+	{
+		value: "797",
+		label: "automated tests",
+		detail: "QuickBooks Online sync",
+	},
+	{
+		value: "~14M",
+		label: "GL rows",
+		detail: "Report optimisation, 0 mismatches in 55,040 checks",
+	},
+	{
+		value: "12",
+		label: "projects",
+		detail: "1,800+ hours in 2026",
+	},
+	{
+		value: "3.5+",
+		label: "years",
+		detail: "Professional experience since Jul 2023",
+	},
+];
+
 export const experiences: Experience[] = [
+	{
+		role: profile.currentRole.title,
+		company: profile.currentRole.company,
+		start: { iso: "2025-12", label: "Dec 2025" },
+		highlights: [
+			"Designed and directed a two-way ERPNext ↔ QuickBooks Online accounting sync (Python, Frappe v15, QBO API) covering sales, purchases, banking, multi-currency and US sales tax, with conflict handling and loop prevention.",
+			"Built a cross-system balance check, a sync dashboard and one-click retry so failures are visible and fixable; grew the test suite to 797 tests and wrote the go-live runbook with cut-over and rollback.",
+			"Ran AI-assisted development under engineering rules I set and enforced: issue-first work, an isolated test site, dry-run data repairs needing my approval, and every pull request reviewed and merged by me.",
+			"Owned an end-to-end EMR ↔ ERPNext accounting integration (invoices, journal entries, COGS, payment reconciliation) from analysis to production, then refactored it into a config-driven sync engine with change detection and cancel-and-recreate.",
+			"Optimised a Consolidated Trial Balance report on ~14M general-ledger rows with zero mismatches across 55,040 validation checks.",
+			"Built a metal accounting module (hedge fixing, gold/silver journal entries, metal units, statement of account) and moved a marketplace integration into a shared connector architecture with shipping and payment-gateway fixes.",
+			"Wrote root cause analyses for production issues and onboarded a new developer and consultant through knowledge-transfer sessions.",
+		],
+		tech: [
+			"Python",
+			"Frappe",
+			"ERPNext",
+			"MariaDB",
+			"PostgreSQL",
+			"JavaScript",
+			"REST APIs",
+			"QuickBooks Online API",
+		],
+	},
 	{
 		role: "Software Engineer – Applied AI & Backend Systems",
 		company: "Cyfuture India Pvt Ltd",
-		location: "Noida, India",
 		start: { iso: "2024-07", label: "Jul 2024" },
-		type: "Full-time",
-		summary:
-			"RAG-based enterprise knowledge platforms and ERP solutions for government PSU clients.",
+		// TODO(owner): replace with the real end date and add its ISO year-month.
+		end: { label: "[CYFUTURE END DATE]" },
 		highlights: [
-			"Led development of a RAG-based enterprise knowledge platform using LangChain, the Qdrant vector database and LLM APIs, architecting it as modular FastAPI microservices.",
-			"Architected and deployed enterprise ERP solutions on Frappe Framework and ERPNext serving 4,000+ users at a government PSU.",
+			"Led development of a RAG-based enterprise knowledge platform using LangChain, the Qdrant vector database and LLM APIs, architected as modular FastAPI microservices.",
+			"Architected and deployed enterprise ERP solutions on Frappe Framework and ERPNext serving 4,000+ users.",
 			"Built payroll and financial management systems with bulk arrear processing, GST compliance reporting and Ind AS 116 compliant property management.",
-			"Optimized MariaDB performance through indexing strategies and query optimization, improving dashboard response times.",
+			"Optimised MariaDB performance through indexing strategies and query optimisation, improving dashboard response times.",
 		],
 		tech: [
 			"Python",
@@ -117,108 +146,42 @@ export const experiences: Experience[] = [
 			"Frappe",
 			"ERPNext",
 			"MariaDB",
-			"PostgreSQL",
-			"Redis",
-			"Apache Superset",
 		],
 	},
 	{
 		role: "Software Developer",
 		company: "Extension Technologies Pvt Ltd",
-		location: "Delhi, India",
 		start: { iso: "2023-07", label: "Jul 2023" },
 		end: { iso: "2024-06", label: "Jun 2024" },
-		type: "Full-time",
-		summary:
-			"Middleware and integrations for ERPNext and Zoho, with automated workflow systems.",
 		highlights: [
 			"Developed middleware for ERPNext and Zoho integration, delivering CRM/HRMS metadata in real time to auto-rendered UIs.",
-			"Integrated WhatsApp Business, Shopify and Unicommerce APIs for automated lead and order synchronization.",
-			"Built an email application with React, Vite and shadcn/ui to work around Frappe's IMAP/POP3 limitations, centralizing email inside the ERP.",
-			"Implemented secure DocuSign OAuth integration for internal approval workflows.",
+			"Integrated WhatsApp Business, Shopify and Unicommerce APIs for automated lead and order synchronisation.",
+			"Built an email application with React, Vite and shadcn/ui to work around Frappe's IMAP/POP3 limitations, centralising email inside the ERP.",
 		],
-		tech: [
-			"Python",
-			"ERPNext",
-			"Frappe",
-			"React",
-			"Vite",
-			"REST APIs",
-			"OAuth",
-			"Zoho",
-			"Shopify API",
-			"DocuSign API",
-		],
+		tech: ["Python", "ERPNext", "Frappe", "React", "REST APIs", "OAuth"],
 	},
 ];
 
 export const skills: SkillGroup[] = [
 	{
-		category: "Languages",
-		skills: ["Python", "TypeScript", "JavaScript", "SQL"],
+		category: "ERP & Accounting",
+		skills: ["Frappe", "ERPNext", "Accounting integrations", "GL / reporting"],
 	},
+	{ category: "Languages", skills: ["Python", "JavaScript", "SQL"] },
 	{
-		category: "Backend & Frameworks",
-		skills: [
-			"FastAPI",
-			"Flask",
-			"Django",
-			"Celery",
-			"SQLAlchemy",
-			"REST APIs",
-			"Microservices",
-			"React",
-			"Next.js",
-		],
+		category: "Backend & APIs",
+		skills: ["FastAPI", "Flask", "REST integrations", "Payment gateways"],
 	},
+	{ category: "Data", skills: ["MariaDB", "PostgreSQL", "Redis", "Qdrant"] },
 	{
-		category: "AI / LLM",
-		skills: [
-			"LangChain",
-			"RAG systems",
-			"LLM APIs",
-			"Multi-agent workflows",
-			"Qdrant",
-			"OpenCV",
-			"Whisper API",
-		],
+		category: "AI & Tooling",
+		skills: ["LLM APIs", "RAG", "AI-assisted engineering workflows"],
 	},
-	{
-		category: "Data & Infra",
-		skills: [
-			"PostgreSQL",
-			"MariaDB",
-			"MySQL",
-			"MongoDB",
-			"Redis",
-			"Docker",
-			"Kubernetes",
-			"AWS",
-			"CI/CD",
-			"Apache Superset",
-		],
-	},
-	{
-		category: "ERP",
-		skills: [
-			"Frappe Framework",
-			"ERPNext",
-			"Payroll & finance modules",
-			"GST compliance",
-			"Zoho integration",
-		],
-	},
-];
-
-/** Short, verifiable facts. All sourced from the existing site content. */
-export const highlights: { value: string; label: string }[] = [
-	{ value: "4,000+", label: "ERP users at government PSU clients" },
-	{ value: "RAG", label: "Led an enterprise knowledge platform" },
-	{ value: "340+", label: "LeetCode problems solved" },
+	{ category: "Frontend", skills: ["React", "Next.js", "Tailwind"] },
 ];
 
 export const education = {
 	degree: "Bachelor of Vocation in Software Development",
 	school: "Maharshi Dayanand University",
-	grade: "GPA 8.6/10",
+	grade: "8.6/10",
 };

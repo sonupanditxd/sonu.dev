@@ -1,5 +1,14 @@
-import { experiences } from "@/app/data/profile";
+import { type DatePoint, experiences } from "@/app/data/profile";
+
 import { chipClass, sectionClass, sectionTitleClass } from "./styles";
+
+function DateLabel({ point }: { point: DatePoint }) {
+	return point.iso ? (
+		<time dateTime={point.iso}>{point.label}</time>
+	) : (
+		<>{point.label}</>
+	);
+}
 
 export function Experience() {
 	return (
@@ -27,20 +36,14 @@ export function Experience() {
 							}`}
 						/>
 						<p className="text-sm text-zinc-500">
-							<time dateTime={job.start.iso}>{job.start.label}</time>
+							<DateLabel point={job.start} />
 							{" – "}
-							{job.end ? (
-								<time dateTime={job.end.iso}>{job.end.label}</time>
-							) : (
-								"Present"
-							)}
+							{job.end ? <DateLabel point={job.end} /> : "Present"}
 						</p>
 						<h3 className="mt-1 text-lg font-semibold text-zinc-100">
 							{job.role}
 						</h3>
-						<p className="text-sm text-zinc-400">
-							{job.company}, {job.location}
-						</p>
+						<p className="text-sm text-zinc-400">{job.company}</p>
 
 						<ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-400 marker:text-zinc-600">
 							{job.highlights.map((item) => (
