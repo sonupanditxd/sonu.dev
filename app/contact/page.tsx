@@ -19,9 +19,9 @@ const socials = [
 	},
 	{
 		icon: <Github size={20} />,
-		href: "https://github.com/Sonupandit9693",
+		href: "https://github.com/sonupanditxd",
 		label: "Github",
-		handle: "Sonupandit9693",
+		handle: "sonupanditxd",
 	},
 ];
 
