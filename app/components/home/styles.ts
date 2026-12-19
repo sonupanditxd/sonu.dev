@@ -1,10 +1,10 @@
 // Shared class names for the home page. Kept as plain strings so the
 // components stay server components and Tailwind can see every class.
-// Light: "paper and graphite" (zinc-50 page, white surfaces, zinc-950 ink).
-// Dark: the original black and zinc look.
+// Light: warm paper page (#fffce7), white surfaces, zinc-950 ink.
+// Dark: soft charcoal page (#141414) with zinc text.
 
 export const focusRing =
-	"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 dark:focus-visible:ring-zinc-200 dark:focus-visible:ring-offset-black";
+	"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:focus-visible:ring-zinc-200 dark:focus-visible:ring-offset-night";
 
 const buttonBase = `inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${focusRing}`;
 
@@ -29,7 +29,7 @@ export const sectionClass =
 export const sectionTitleClass =
 	"font-display text-2xl text-zinc-950 sm:text-3xl dark:text-zinc-100";
 
-/** Body copy colour: AA on both backgrounds (zinc-600 on zinc-50, zinc-400 on black). */
+/** Body copy colour: AA on both backgrounds (zinc-600 on paper, zinc-400 on night). */
 export const bodyText = "text-zinc-600 dark:text-zinc-400";
 
 export const chipClass =

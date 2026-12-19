@@ -10,12 +10,12 @@ export function Hero() {
 	return (
 		<section
 			aria-labelledby="hero-title"
-			className="relative isolate overflow-hidden bg-gradient-to-tl from-zinc-50 via-zinc-200/60 to-white dark:from-black dark:via-zinc-600/15 dark:to-black"
+			className="relative isolate overflow-hidden bg-gradient-to-tl from-paper via-[#f6f0d0] to-[#fffef4] dark:from-night dark:via-zinc-700/20 dark:to-night"
 		>
 			<Particles className="absolute inset-0 -z-10 opacity-60" quantity={50} />
 			<div
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-zinc-50 dark:to-black"
+				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-paper dark:to-night"
 			/>
 			<div className="mx-auto grid w-full max-w-5xl items-center gap-12 px-6 pb-20 pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:pb-28 lg:pt-40">
 				<div className="animate-hero-in motion-reduce:animate-none">

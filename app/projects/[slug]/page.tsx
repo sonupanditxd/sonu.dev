@@ -58,7 +58,7 @@ export default async function PostPage({ params }: Props) {
 		: 0;
 
 	return (
-		<div className="bg-zinc-50 min-h-screen dark:bg-zinc-950">
+		<div className="bg-paper min-h-screen dark:bg-night">
 			<Header project={project} views={views} />
 			<ReportView slug={project.slug} />
 
