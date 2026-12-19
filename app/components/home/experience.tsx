@@ -34,7 +34,8 @@ export function Experience() {
 							>
 								{job.start.iso?.slice(0, 4) ?? job.start.label}
 							</time>
-							<p className="text-base text-zinc-900 dark:text-zinc-100">
+							{/* Designation rows stay in Inter; the rest of the body text is Neuton. */}
+							<p className="font-inter text-base text-zinc-900 dark:text-zinc-100">
 								{job.role}
 								<span
 									aria-hidden="true"
@@ -45,6 +46,15 @@ export function Experience() {
 								<span className="sr-only">, </span>
 								{/* inline-block keeps the company name together when the line wraps */}
 								<span className="inline-block">{job.company}</span>
+								{job.end ? null : (
+									<span className="ml-2 inline-flex translate-y-[-1px] items-center gap-1.5 rounded-full bg-emerald-100 px-2 py-0.5 align-middle text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/30">
+										<span
+											aria-hidden="true"
+											className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+										/>
+										Present
+									</span>
+								)}
 							</p>
 						</li>
 					))}
