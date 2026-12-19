@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Download } from "lucide-react";
 import Particles from "../particles";
 import { profile } from "@/app/data/profile";
 import { buttonClass } from "./styles";
@@ -36,10 +35,6 @@ export function Hero() {
 						<Link href="/contact" className={buttonClass("secondary")}>
 							Contact
 						</Link>
-						<a href={profile.cvPath} download className={buttonClass("ghost")}>
-							<Download aria-hidden="true" className="h-4 w-4" />
-							Download CV
-						</a>
 					</div>
 				</div>
 			</div>

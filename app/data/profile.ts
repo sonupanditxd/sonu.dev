@@ -18,7 +18,6 @@ export type Profile = {
 	/** About section, one string per paragraph. */
 	about: string[];
 	email: string;
-	cvPath: string;
 	photo: { src: string; alt: string };
 	siteUrl: string;
 	twitterHandle: string;
@@ -59,7 +58,6 @@ export const profile: Profile = {
 		"The part I enjoy most is the detective work: making every balance match, finding out exactly why a number is wrong, and making sure problems show up instead of hiding.",
 	],
 	email: "sonukumarcode@gmail.com",
-	cvPath: "/sonu_kumar.pdf",
 	photo: { src: "/profile.jpeg", alt: "Portrait of Sonu Kumar" },
 	siteUrl: "https://sonudev.vercel.app",
 	twitterHandle: "@SonuKum29372459",

@@ -28,14 +28,12 @@ app/
   sitemap.ts, robots.ts  SEO routes
 content/projects/        Project write-ups (MDX, via Contentlayer)
 pages/api/incr.ts        Edge function that increments project view counts
-public/sonu_kumar.pdf    CV linked from the site
 ```
 
 ## Editing content
 
 - **Profile, highlights, experience, skills, education:** edit `app/data/profile.ts`. The current role (title and company) is the `currentRole` field.
 - **Projects:** add or edit an `.mdx` file in `content/projects/`. Set `published: true` in the frontmatter to list it.
-- **CV:** replace `public/sonu_kumar.pdf`.
 - **Social preview image:** `public/og.png` (1200×630).
 
 ## Running locally

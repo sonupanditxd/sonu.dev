@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import { profile } from "@/app/data/profile";
 import { linkClass } from "./styles";
 
@@ -24,16 +23,6 @@ export function Footer() {
 								</a>
 							</li>
 						))}
-					<li>
-						<a
-							href={profile.cvPath}
-							download
-							className={`${linkClass} inline-flex items-center gap-1.5 text-zinc-900 dark:text-zinc-300`}
-						>
-							<Download aria-hidden="true" className="h-3.5 w-3.5" />
-							Download CV
-						</a>
-					</li>
 				</ul>
 			</div>
 		</footer>
