@@ -43,12 +43,14 @@ export function ContactCard() {
 				<div className="flex flex-col justify-between gap-6 border-t border-zinc-800 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
 					<div className="font-mono text-xs leading-relaxed text-zinc-200 sm:text-sm">
 						<p className="text-zinc-400">{"// freelance hours"}</p>
-						<p className="whitespace-pre-wrap">
-							{profile.hours.days}
-							{"   "}
-							{profile.hours.time}
-						</p>
-						<LocalHours className="whitespace-pre-wrap" />
+						{profile.hours.map((slot) => (
+							<p key={slot.days} className="whitespace-pre-wrap">
+								{slot.days}
+								{"   "}
+								{slot.time}
+							</p>
+						))}
+						<LocalHours slots={profile.hours} className="mt-3" />
 					</div>
 
 					<ul className="flex flex-wrap gap-x-4 gap-y-2">

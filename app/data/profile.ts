@@ -23,7 +23,7 @@ export type Profile = {
 	stack: string[];
 	delivers: string[];
 	/** Freelance hours, in IST. */
-	hours: { days: string; time: string };
+	hours: HoursSlot[];
 	/** Current role. Kept in one place so it can be changed later. */
 	currentRole: { title: string; company: string };
 	/** About section, one string per paragraph. */
@@ -33,6 +33,22 @@ export type Profile = {
 	siteUrl: string;
 	twitterHandle: string;
 	socials: SocialLink[];
+};
+
+/**
+ * A block of freelance hours. `days` and `time` are shown as written; the other
+ * fields let the page convert the block to the visitor's time zone.
+ */
+export type HoursSlot = {
+	days: string;
+	time: string;
+	/** First and last day the block starts on: 0 = Monday … 6 = Sunday. */
+	firstDay: number;
+	lastDay: number;
+	/** Start time in IST, 24-hour clock. */
+	start: { hour: number; minute: number };
+	/** Length of the block in hours. */
+	length: number;
 };
 
 export type DatePoint = {
@@ -70,7 +86,24 @@ export const profile: Profile = {
 	years: "3.5+",
 	stack: ["frappe", "react", "fastapi"],
 	delivers: ["integrations", "automations", "reconciliation"],
-	hours: { days: "Mon – Fri", time: "8:00 PM – 9:00 AM IST" },
+	hours: [
+		{
+			days: "Mon – Fri",
+			time: "8:00 PM – 9:00 AM IST",
+			firstDay: 0,
+			lastDay: 4,
+			start: { hour: 20, minute: 0 },
+			length: 13,
+		},
+		{
+			days: "Sat – Sun",
+			time: "10:00 AM – 8:00 PM IST",
+			firstDay: 5,
+			lastDay: 6,
+			start: { hour: 10, minute: 0 },
+			length: 10,
+		},
+	],
 	currentRole: { title: "Software Developer", company: "8848 Digital LLP" },
 	about: [
 		"I’m a software developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023. My clients work in jewellery and bullion, e-commerce and logistics, and in 2026 I spent more than 1,800 hours across 12 projects.",
