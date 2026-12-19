@@ -2,7 +2,7 @@
 // Older-role details come from the former app/experience/data/experiences.ts.
 
 export type SocialLink = {
-	label: "GitHub" | "LinkedIn" | "X" | "Email";
+	label: "GitHub" | "GitHub (work)" | "LinkedIn" | "X" | "Email";
 	href: string;
 	handle: string;
 };
@@ -85,6 +85,12 @@ export const profile: Profile = {
 			label: "GitHub",
 			href: "https://github.com/sonupanditxd",
 			handle: "sonupanditxd",
+		},
+		{
+			// Day-to-day work happens on this account.
+			label: "GitHub (work)",
+			href: "https://github.com/sonu8848",
+			handle: "sonu8848",
 		},
 		{
 			label: "LinkedIn",

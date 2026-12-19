@@ -8,6 +8,7 @@ import { profile, type SocialLink } from "../data/profile";
 
 const icons: Record<SocialLink["label"], ReactNode> = {
 	GitHub: <Github size={20} aria-hidden="true" />,
+	"GitHub (work)": <Github size={20} aria-hidden="true" />,
 	LinkedIn: <Linkedin size={20} aria-hidden="true" />,
 	X: <XIcon size={18} />,
 	Email: <Mail size={20} aria-hidden="true" />,
@@ -40,7 +41,7 @@ export default function ContactPage() {
 						and X.
 					</p>
 				</div>
-				<div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 lg:gap-10">
+				<div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
 					{profile.socials.map((s) => {
 						const external = s.href.startsWith("http");
 						return (
