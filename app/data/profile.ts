@@ -51,11 +51,11 @@ export type SkillGroup = { category: string; skills: string[] };
 export const profile: Profile = {
 	name: "Sonu Kumar",
 	headline:
-		"Software Engineer · Frappe / ERPNext · Accounting integrations and AI-assisted engineering",
-	currentRole: { title: "ERPNext Developer", company: "8848 Digital LLP" },
+		"Software Developer · Frappe / ERPNext · Accounting integrations and AI-assisted engineering",
+	currentRole: { title: "Software Developer", company: "8848 Digital LLP" },
 	heroLine: "I connect business systems and make sure their accounts add up.",
 	about: [
-		"I’m an ERPNext developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023. My clients work in jewellery and bullion, e-commerce and logistics, and in 2026 I spent more than 1,800 hours across 12 projects.",
+		"I’m a software developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023. My clients work in jewellery and bullion, e-commerce and logistics, and in 2026 I spent more than 1,800 hours across 12 projects.",
 		"The part I enjoy most is the detective work: making every balance match, finding out exactly why a number is wrong, and making sure problems show up instead of hiding.",
 	],
 	email: "sonukumarcode@gmail.com",
@@ -134,7 +134,7 @@ export const experiences: Experience[] = [
 		],
 	},
 	{
-		role: "Software Engineer",
+		role: "Software Developer",
 		company: "Cyfuture India Pvt Ltd",
 		start: { iso: "2024-07", label: "Jul 2024" },
 		end: { iso: "2025-12-22", label: "Dec 2025" },

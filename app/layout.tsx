@@ -10,7 +10,7 @@ import { Analytics } from "./components/analytics";
 import { ThemeProvider } from "./components/theme-provider";
 import { profile } from "./data/profile";
 
-const title = `${profile.name} — Software Engineer (Frappe / ERPNext)`;
+const title = `${profile.name} — Software Developer`;
 const description = `${profile.headline}. ${profile.currentRole.title} at ${profile.currentRole.company}.`;
 
 export const metadata: Metadata = {
