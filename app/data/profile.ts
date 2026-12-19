@@ -56,8 +56,6 @@ export type Experience = {
 
 export type Highlight = { value: string; label: string; detail: string };
 
-export type SkillGroup = { category: string; skills: string[] };
-
 export const profile: Profile = {
 	name: "Sonu Kumar",
 	description:
@@ -189,30 +187,12 @@ export const experiences: Experience[] = [
 	},
 ];
 
-export const skills: SkillGroup[] = [
-	{
-		category: "ERP & Accounting",
-		skills: [
-			"Frappe",
-			"ERPNext",
-			"Accounting integrations",
-			"GL / reporting",
-			"Payroll",
-			"Ind AS 116",
-			"GST / TDS",
-		],
-	},
-	{ category: "Languages", skills: ["Python", "JavaScript", "SQL"] },
-	{
-		category: "Backend & APIs",
-		skills: ["FastAPI", "REST integrations", "Payment gateways"],
-	},
-	{ category: "Data", skills: ["MariaDB", "PostgreSQL", "Redis"] },
-	{
-		category: "AI & Tooling",
-		skills: ["LLM APIs", "AI-assisted engineering workflows"],
-	},
-	{ category: "Frontend", skills: ["React", "Next.js", "Tailwind"] },
+export const skills: string[] = [
+	"Frappe",
+	"React",
+	"FastAPI",
+	"MariaDB",
+	"PostgreSQL",
 ];
 
 export const education = {
