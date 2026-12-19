@@ -1,36 +1,42 @@
 ---
 title: Smart File Vault
-description: Full-stack file management app with deduplication, built with Django and React
+description: A full-stack file manager built with Django and React that stores each unique file only once, using SHA-256 content hashing, with search, filters and storage-savings stats.
 date: "2025-04-17"
 url: https://github.com/sonupanditxd/smart-file-vault
 published: true
 repository: "sonupanditxd/smart-file-vault"
 ---
 
+When people upload the same file again and again, storage fills up with copies. Smart File Vault is a small full-stack app that fixes this. It recognises duplicate files by their content, not their name, and keeps only one stored copy. A Django REST API handles uploads and deduplication, and a React frontend lets you search, filter and see how much space has been saved.
 
-Smart File Vault is a full-stack file management platform built with React and Django. It uses advanced file deduplication to reduce storage use, and powerful filtering features for efficient file retrieval.
+## What I built
 
-###### File Deduplication System  
-Use SHA-256 hashing and reference counting to ensure duplicate files are never stored twice
+- **Content-based deduplication:** every upload is hashed with SHA-256. If the hash already exists, the app points the new record at the stored copy instead of saving it again.
+- **Reference counting:** each stored file tracks how many records use it. Deleting a record lowers the count, and the file itself is removed only when nothing refers to it anymore.
+- **Search and filters:** search by filename, filter by file type, size range and upload date, and sort the results. Filters can be combined.
+- **Storage stats:** an endpoint that reports total size, the space actually used and the space saved by deduplication.
+- **REST API:**
+  - `GET` and `POST /api/files/` to list (with filters) and upload
+  - `GET` and `DELETE /api/files/<id>/` to fetch or remove a file
+  - `GET /api/files/stats/` for storage savings
+  - `GET /api/files/file_types/` for the available type filters
+- **Frontend:** React 18 with TypeScript, TanStack Query for data fetching, and Tailwind CSS.
+- **Containerised:** the frontend and backend run together with Docker Compose.
 
-###### Search & Filter  
-Search by filename, filter by file type, size, and date — even combine filters for precision
+## What I learned
 
-###### Optimized Storage  
-Get real-time stats on storage savings and deduplication efficiency
+- Designing deduplication around content hashes instead of filenames, and handling deletes safely with reference counts.
+- Building filterable list endpoints with Django REST Framework.
+- Managing server state on the frontend with TanStack Query.
 
-###### Modern Tech Stack  
-React 18, Django 4, Docker, SQLite, Tailwind, and RESTful APIs — deployable with Docker Compose
+## Try it locally
 
-###### Easy API Access  
-REST API for uploading, listing, filtering, deleting files, and viewing storage metrics
-
-###### Built for Developers  
-Frontend & backend run separately or with Docker; includes `.env`, logging, and health checks
-
-###### Try It Locally  
 ```bash
-# Clone and run with Docker
 git clone https://github.com/sonupanditxd/smart-file-vault.git
 cd smart-file-vault
 docker-compose up --build
+```
+
+The frontend runs on port 3000 and the API on port 8000.
+
+**Stack:** Python, Django, Django REST Framework, SQLite, React 18, TypeScript, TanStack Query, Tailwind CSS, Docker Compose

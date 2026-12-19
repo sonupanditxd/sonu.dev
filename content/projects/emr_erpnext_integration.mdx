@@ -1,20 +1,45 @@
 ---
-title: Connecting a Client’s EMR System to ERPNext
-description: An accounting integration that brings a US jewellery client’s EMR data into ERPNext across US dollars, euros, Ethiopian birr and other currencies, taken from analysis to production.
+title: EMR ERPNext Integration
+description: An accounting integration that brings a US jewellery client's EMR data into ERPNext across US dollars, euros, Ethiopian birr and other currencies, taken from analysis to production.
 date: "2026-06-01"
 published: true
 ---
 
+A US-based jewellery business ran its day-to-day operations in its EMR system, but its accounts lived in ERPNext. I built the integration that carries invoices, journal entries, cost of goods sold and payments from one into the other, correctly, in every currency the business trades in. I took it from analysis to production, then rebuilt it as a settings-driven sync engine that keeps the books clean even when records change after they were first sent.
+
 ## The problem
 
-A US-based jewellery client needed the data in its EMR system to reach its accounts in ERPNext. Invoices, journal entries, the cost of goods sold and payment matching all had to land correctly. The business deals in US dollars, euros, Ethiopian birr and other currencies, so every amount also had to be right in the right currency. And records could change after they were first sent.
+Every sale and stock movement in the EMR system had to become the right accounting entries in ERPNext. That meant:
 
-## What I did
+- **Many currencies.** The business deals in US dollars, euros, Ethiopian birr and more, so every amount had to land in the right currency, with rounding that still balanced.
+- **Records that change.** An invoice could be edited after it had already been posted, and the books had to reflect the new version without leaving a mess behind.
+- **Matching money to documents.** Payments had to be reconciled against the right invoices, and cost of goods sold had to be posted automatically.
 
-I owned it from start to finish: working out what was needed, building it and taking it to production. Once it was running, I rebuilt it as a sync engine driven by settings, so handling a new kind of record is a configuration change, not new code. It notices when a record has changed and, if it was already posted, cancels the old entry and creates a fresh one so the books stay clean.
+## What I built
 
-## What changed
+I led the integration from analysis through to production deployment.
 
-It’s my largest project so far, and it went all the way to production. Afterwards I handed it over to new team members and walked them through how it works.
+- **Invoice and journal entry sync** from the EMR system into ERPNext.
+- **Automatic change detection:** when a record that was already posted changes, the integration cancels the old entry and creates a fresh one, so there are no stale or duplicate entries.
+- **COGS automation**, so cost of goods sold is posted without manual journal work.
+- **Payment reconciliation** that matches incoming payments to the right documents.
+- **A config-driven sync engine:** once the first version was live, I refactored it so that supporting a new kind of record is a configuration change, not new code.
+
+## Running it in production
+
+Going live was only half the work. I handled production issues from analysis through fix, pull request and deployment, and wrote root cause analyses for the trickiest ones:
+
+- a rounding variance in multi-currency entries;
+- purchase invoices failing to sync;
+- cancelling journal entries that were dated in the past.
+
+Change requests and fixes were delivered on time and deployed to production.
+
+## Results
+
+- My largest project so far, at roughly 850 hours, running in production.
+- A sync engine that new record types can be added to through configuration.
+- Root cause analyses that the project reviewer singled out as thorough and well documented.
+- I onboarded a new developer and a consultant, and ran the knowledge-transfer sessions on the flow and the source code.
 
 **Stack:** Python, Frappe, ERPNext, MariaDB, REST APIs

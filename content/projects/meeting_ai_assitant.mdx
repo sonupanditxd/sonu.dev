@@ -1,6 +1,6 @@
 ---
 title: "GenAI Meeting Assistant"
-description: GenAI Meeting Assistant is a full-stack, AI-native productivity platform designed as a SaaS-style product to automate meeting workflows. It features multi-modal LLM integration with real-time audio transcription (Whisper), intelligent summarization (GPT-4), and auto-task extraction to streamline post-meeting operations.
+description: "A full-stack app that turns meeting recordings into transcripts, summaries and action items, using OpenAI Whisper and GPT, with a FastAPI backend, background processing on Celery and a Next.js frontend."
 date: "2025-05-15"
 url: "https://github.com/sonupanditxd/meeting-ai-assistant"
 published: true
@@ -8,48 +8,32 @@ repository: "sonupanditxd/meeting-ai-assistant"
 ---
 
 ![Service Overview](/meeting_pro_banner.png)
+
+After a meeting, someone usually has to listen back, write notes and chase who agreed to do what. I built this side project to automate that. You upload a recording, and the app transcribes it with OpenAI Whisper, then uses GPT to write a summary and pull out action items. It was also my way of going deeper on building LLM features into a real product, beyond a chat window.
+
+## What I built
+
 ![Dashboard](/meeting_pro_dashboard.png)
+
+- **Audio to transcript:** upload a meeting recording in common audio formats, and Whisper turns it into text.
+- **Summaries and action items:** GPT reads the transcript and produces a summary, the decisions made, and a list of action items.
+- **Background processing:** transcription and summarization run as Celery jobs on Redis, so long recordings don't block the app.
+- **Secure API:** a FastAPI backend with JWT authentication (bcrypt-hashed passwords, short-lived tokens) and protected endpoints for users and meetings.
+- **Data layer:** PostgreSQL with SQLAlchemy models and Alembic migrations.
+- **Frontend:** a Next.js and TypeScript app with Tailwind CSS and shadcn/ui, including a dashboard and an upload flow.
+- **One-command setup:** the whole stack runs with Docker Compose.
+
 ![Audio Process](/meeting_pro_upload.png)
 
-[![](/)](https://github.com/sonupanditxd/meeting-ai-assistant)
+## Testing
 
-# 🤖 GenAI Meeting Assistant
+The backend has automated tests, including an authentication suite covering registration, login, protected routes, wrong credentials and duplicate sign-ups.
 
-**GenAI Meeting Assistant** is a full-stack, AI-driven platform designed to automate meeting tasks using **real-time transcription**, **summarization**, and **intelligent action extraction**. It's built for teams looking to streamline their post-meeting workflows and knowledge management.
+## What I'd build next
 
----
+- Live progress updates over WebSockets while a recording is processed
+- Slack and email follow-ups with the action items
+- Calendar and Zoom integrations, so recordings arrive automatically
+- An analytics view across meetings
 
-## 🚀 Features
-
-- 🎙️ **Real-time Transcription** using OpenAI Whisper
-- 🧠 **Contextual Summarization** via GPT-4 for actionable insights
-- 🔐 **JWT-secured APIs** for meeting and user management
-- 🔄 **Automated Task Generation** and Slack follow-ups
-- 🧪 **85%+ test coverage** using PyTest
-- 📈 Phase 2 (ongoing): WebSocket live updates, analytics dashboard, calendar/Zoom integrations
-
----
-
-## 🛠️ Tech Stack
-
-- **Backend**: FastAPI, SQLAlchemy, Alembic, Celery, Redis, PyTest
-- **Frontend**: Next.js 15, React, Tailwind CSS
-- **AI/LLM**: GPT-4, Whisper API
-- **Infra**: Docker Compose, GitHub Actions
-
-
----
-
-## 📂 Repository
-
-🔗 [GitHub – sonupanditxd/meeting-ai-assistant](https://github.com/sonupanditxd/meeting-ai-assistant)
-
----
-
-## 🙋 About the Project
-
-This project was designed as part of my initiative to build production-grade GenAI tools that go beyond chatbots. It integrates LLMs, workflows, and audio pipelines to provide real value in day-to-day team productivity.
-
----
-
-Made with 💡 by [Sonu Kumar](https://linkedin.com/in/sonukumarpandit)
+**Stack:** Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Celery, Redis, Next.js, TypeScript, Tailwind CSS, OpenAI Whisper, GPT, Docker Compose

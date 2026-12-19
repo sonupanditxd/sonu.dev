@@ -1,62 +1,45 @@
 ---
-title: "sonu.dev"
-description: "Behind the scenes of building my personal portfolio with Next.js 13, MDX, Tailwind, and Contentlayer"
+title: "sonudev.vercel.app"
+description: "My personal portfolio, built with Next.js, TypeScript, Tailwind CSS and MDX, and simplified to show what matters: who I am, my projects, and how to reach me."
 date: "2025-05-31"
 url: "https://sonudev.vercel.app/"
 published: true
 repository: "sonupanditxd/sonu.dev"
 ---
 
-[![](/portfloio_banner.png)](https://sonudev.vercel.app/)
+[![sonu.dev portfolio](/portfloio_banner.png)](https://sonudev.vercel.app/)
 
-# 🚧 How I Built My Portfolio
+This is the site you're on. I started from Andreas Thomas's open-source chronark.com template and made it my own: my content, my project pages, and a structure built around what a recruiter or client actually needs. In December 2026 I trimmed it down to three things: a home page, my projects, and a contact page.
 
-This portfolio was a hands-on learning project where I combined multiple modern frontend technologies to showcase my work and personal brand. I built it using **Next.js 13**, **TypeScript**, **Tailwind CSS**, and **MDX**, ensuring it’s both **beautiful** and **performance-optimized**.
+## Why I simplified it
 
-## 🎯 Goal
+The first version had separate pages for a blog, skills, a resume and experience. Most of them repeated each other, and some were rarely updated. Now:
 
-My goal was to create a clean, responsive site that:
+- **Home** covers who I am, the skills I work with, and my experience, in one place.
+- **Projects** has a write-up for each piece of work: the problem, what I built, and the results.
+- **Contact** makes it easy to reach me for full-time roles or freelance work.
 
-- Reflects my skills as a frontend and full-stack developer  
-- Is optimized for performance and SEO  
-- Supports dynamic content via MDX  
-- Is enjoyable to build and maintain
+## How it's built
 
----
+- **Next.js App Router and TypeScript** for routing, layouts and type-safe components.
+- **MDX with Contentlayer:** each project is a Markdown file in `content/projects`, with frontmatter for the title, date and repository. Adding a project means adding one file.
+- **Profile data in one place:** the home page reads from a single `profile.ts` file, so updating my details doesn't mean touching components.
+- **Tailwind CSS** for a responsive layout that works on phones and desktops.
+- **View counts with Upstash Redis** through a small API route, kept optional through environment variables.
+- **Rome** for fast formatting and linting.
+- **Deployed on Vercel**, with every push to `main` going live.
 
-## 🚀 Features Implemented
-
-- ✅ **Modern Tech Stack**: Built using App Router from Next.js 13 with TypeScript  
-- 📱 **Responsive Design**: Ensured usability on mobile, tablet, and desktop  
-- 📚 **MDX + Contentlayer**: For writing blog posts and project pages in Markdown with React components  
-- 💡 **Framer Motion Animations**: Added smooth transitions and scroll effects  
-- 💻 **Syntax Highlighting**: Configured with `rehype-pretty-code` for clean code blocks  
-- ⚡ **Performance Optimized**: Lighthouse score close to 100  
-- 🌗 **Dark Mode**: Light and dark theme support using Tailwind’s dark class  
-- 🔍 **SEO-Ready**: Metadata, open graph, and structured content  
-
----
-
-## 🛠️ Stack I Used
-
-- **Framework**: `Next.js 13` (App Router)  
-- **Language**: `TypeScript`  
-- **Styling**: `Tailwind CSS`  
-- **Content**: `Contentlayer + MDX`  
-- **Animation**: `Framer Motion`  
-- **Icons**: `Lucide-react`  
-- **Formatter**: `Rome` (for fast linting/formatting)  
-- **Analytics**: `Upstash Redis` (basic logging)  
-
----
-
-## 🏗️ Folder Structure
+## Project structure
 
 ```txt
-├── app/              # App directory for routing and layout
-├── components/       # Reusable UI components
-├── content/          # MDX files (projects, posts)
-├── public/           # Static images and assets
-├── styles/           # Global Tailwind styles
-├── types/            # Custom TypeScript interfaces
-└── util/             # Helpers and utilities
+├── app/                # Routes and layouts (home, projects, contact)
+├── content/projects/   # One MDX file per project
+├── pages/api/          # API route for view counts
+├── public/             # Images and static assets
+├── types/              # Shared TypeScript types
+└── util/               # Helpers
+```
+
+**Stack:** Next.js, TypeScript, Tailwind CSS, MDX, Contentlayer, Upstash Redis, Vercel
+
+**Credit:** originally based on [chronark.com](https://github.com/chronark/chronark.com) by Andreas Thomas (MIT).

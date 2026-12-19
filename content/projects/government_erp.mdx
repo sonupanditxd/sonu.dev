@@ -1,25 +1,34 @@
 ---
 title: Central Government ERP (PSU)
-description: ERP software for a central government ministry, built for more than 8,000 people using it at the same time, with automated payroll, pay fixation for 1,500+ employees and tools for tax and lease accounting.
+description: ERP software for a central government PSU serving 8,000+ users, with automated payroll, a Pay Fixation system for 1,500+ employees, and tools for tax and lease accounting. Passed central-level audits.
 date: "2025-12-01"
 published: true
 ---
 
+A central government PSU needed one ERP system for HR, payroll and finance that could serve more than 8,000 users and stand up to central-level audits. I worked full-time on this project at Cyfuture, building and deploying its HRMS and financial modules on Frappe and ERPNext. The hardest part was payroll, where every employee's pay depends on policies, projects and promotions, and I automated it from end to end.
+
 ## The problem
 
-A central government ministry needed ERP software that more than 8,000 people could use at the same time and that would pass central-level audits. Paying staff correctly was the hard part. Each person’s perks depend on which policy applies to them, salaries are often split across projects, and pay has to be worked out again after every promotion or increment, including backdated amounts and foreign allowances.
+Government payroll is rule-heavy and unforgiving:
 
-## What I did
+- **Policy-driven perks.** Each employee's allowances depend on which policy applies to them.
+- **Split salaries.** Pay is often divided across several projects.
+- **Pay that keeps changing.** Every promotion or increment means working out pay again, including backdated arrears and foreign allowances.
+- **Audits.** Everything, including tax and lease accounting, had to hold up to central-level audit.
 
-I worked full-time on this one project at Cyfuture. I designed and deployed the software, and automated payroll from start to finish: spotting which perks policy applies to each person, through to splitting salaries across projects. I built a Pay Fixation system that works out new pay after promotions and increments, including backdated amounts and foreign allowances. I also built:
+## What I built
 
-- Multi-currency property management following Ind AS 116, the accounting standard for leases, with automatic lease schedules, depreciation and rent checks
-- Reconciliation and reporting tools for TDS and GST tax compliance, income and expenditure, and ageing (how long amounts have been outstanding), with interactive dashboards that handle 1,000+ records at once
+- **End-to-end payroll automation:** from detecting which perks policy applies to each employee, to splitting salaries across projects and processing arrears in bulk.
+- **Pay Fixation system:** recalculates pay after promotions and increments, including backdated amounts and foreign allowances.
+- **Lease accounting under Ind AS 116** (the Indian accounting standard for leases): multi-currency property management with automatic lease schedules, depreciation and rent checks.
+- **Tax and finance reporting:** reconciliation and reports for TDS and GST compliance, income and expenditure, and ageing of outstanding amounts, with interactive dashboards.
+- **Database tuning:** when MariaDB slowed under large data volumes, I tuned queries, indexes and settings to bring report and dashboard times back down.
 
-When the database (MariaDB) struggled with large volumes of data, I tuned its queries and settings.
+## Results
 
-## What changed
-
-The software runs for more than 8,000 people at the same time and passed central-level audits. Automated payroll cut manual effort by 80% without losing accuracy, Pay Fixation covers more than 1,500 employees, and the tuned database queries run up to 100× faster.
+- In production for **8,000+ users**, approved by the ministry and validated through central-level audits.
+- Automated payroll cut manual effort by about **80%** without losing accuracy.
+- Pay Fixation covers **1,500+ employees**.
+- Tuned queries run up to **100× faster**.
 
 **Stack:** Python, Frappe, ERPNext, JavaScript, MariaDB
