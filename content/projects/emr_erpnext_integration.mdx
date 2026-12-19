@@ -1,0 +1,25 @@
+---
+title: EMR ↔ ERPNext Accounting Integration
+description: An end-to-end accounting integration between an EMR system and ERPNext, taken from analysis to production and then refactored into a config-driven sync engine.
+date: "2026-06-01"
+published: true
+---
+
+## Problem
+
+Financial activity recorded in an EMR (electronic medical records) system had to reach ERPNext as correct accounting entries: invoices, journal entries, cost of goods sold and payment reconciliation. Records change after they are first created, so the integration had to follow those changes without double-posting or leaving stale entries in the ledger.
+
+## What I built
+
+I owned the integration end to end, from analysis to production.
+
+- **Accounting flows:** invoices, journal entries, COGS and payment reconciliation from the EMR into ERPNext.
+- **Sync engine:** after the first release I refactored the integration into a config-driven sync engine, so mappings are configuration rather than code.
+- **Change handling:** change detection, plus cancel-and-recreate for records that change after posting, so ERPNext stays consistent with the source.
+
+## Results
+
+- The integration runs in production. It was my largest project at 8848 Digital LLP.
+- I handed it over to new team members through knowledge-transfer sessions.
+
+**Stack:** Python, Frappe, ERPNext, MariaDB, REST APIs
