@@ -58,11 +58,11 @@ export default function Example() {
 					))}
 				</div>
 			</div>
-			 <div className="w-full h-16 flex items-center justify-center text-sm text-zinc-500">
+			<div className="w-full h-16 flex items-center justify-center text-sm text-zinc-500">
 				<p className="text-center">
-				© {new Date().getFullYear()} Sonu Kumar. All rights reserved.
+					© {new Date().getFullYear()} Sonu Kumar. All rights reserved.
 				</p>
-      		</div>
+			</div>
 		</div>
 	);
 }

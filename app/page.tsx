@@ -5,10 +5,23 @@ import { Experience } from "./components/home/experience";
 import { Skills } from "./components/home/skills";
 import { ContactCta } from "./components/home/contact-cta";
 import { Footer } from "./components/home/footer";
+import { PersonJsonLd } from "./components/home/person-json-ld";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+	alternates: { canonical: "/" },
+};
 
 export default function Home() {
 	return (
 		<>
+			<PersonJsonLd />
+			<a
+				href="#main"
+				className="sr-only rounded-md bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
+			>
+				Skip to content
+			</a>
 			<Navigation />
 			<main id="main">
 				<Hero />

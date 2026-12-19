@@ -3,75 +3,84 @@ import { Inter } from "@next/font/google";
 import LocalFont from "@next/font/local";
 import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
+import { profile } from "./data/profile";
+
+const title = `${profile.name} - ${profile.currentRole}`;
+const description =
+	"Sonu Kumar builds applied-AI and backend systems: RAG-based knowledge platforms, FastAPI microservices and enterprise ERP for government PSU clients.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sonudev.vercel.app"),
-  title: {
-    default: "sonu.dev",
-    template: "%s | sonudev.vercel.app",
-  },
-  description: "Software Developement Engineer & Open Source Enthusiast",
-  openGraph: {
-    title: "sonu.dev",
-    description:
-      "Software Developement Engineer & Open Source Enthusiast",
-    url: "https://sonudev.vercel.app",
-    siteName: "sonudev.vercel.app",
-    images: [
-      {
-        url: "https://sonudev.vercel.app/favicon.png",
-        width: 1920,
-        height: 1080,
-      },
-    ],
-    locale: "en-US",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  twitter: {
-    title: "@SonuKum29372459",
-    card: "summary_large_image",
-  },
-  icons: {
-    shortcut: "/favicon.png",
-  },
+	metadataBase: new URL(profile.siteUrl),
+	title: {
+		default: title,
+		template: `%s | ${profile.name}`,
+	},
+	description,
+	openGraph: {
+		title,
+		description,
+		siteName: profile.name,
+		images: [
+			{
+				url: "/og.png",
+				width: 1200,
+				height: 630,
+				alt: `${profile.name}: applied-AI and backend systems`,
+			},
+		],
+		locale: "en_US",
+		type: "website",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title,
+		description,
+		creator: profile.twitterHandle,
+		images: ["/og.png"],
+	},
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-video-preview": -1,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+		},
+	},
+	icons: {
+		shortcut: "/favicon.png",
+	},
 };
+
 const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+	subsets: ["latin"],
+	variable: "--font-inter",
 });
 
 const calSans = LocalFont({
-  src: "../public/fonts/CalSans-SemiBold.ttf",
-  variable: "--font-calsans",
+	src: "../public/fonts/CalSans-SemiBold.ttf",
+	variable: "--font-calsans",
 });
 
 export default function RootLayout({
-  children,
+	children,
 }: {
-  children: React.ReactNode;
+	children: React.ReactNode;
 }) {
-  return (
-    <html lang="en" className={[inter.variable, calSans.variable].join(" ")}>
-      <head>
-        <Analytics />
-      </head>
-      <body
-        className={`bg-black ${process.env.NODE_ENV === "development" ? "debug-screens" : undefined
-          }`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+	return (
+		<html lang="en" className={[inter.variable, calSans.variable].join(" ")}>
+			<head>
+				<Analytics />
+			</head>
+			<body
+				className={`bg-black ${
+					process.env.NODE_ENV === "development" ? "debug-screens" : ""
+				}`}
+			>
+				{children}
+			</body>
+		</html>
+	);
 }

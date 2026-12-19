@@ -1,46 +1,80 @@
-<div align="center">
-    <a href="https://sonudev.vercel.app/"><h1 align="center">sonu.dev</h1></a>
+# sonu.dev
 
-My personal website, built with [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/), [Upstash](https://upstash.com?ref=chronark.com), [Contentlayer](https://www.contentlayer.dev/) and deployed to [Vercel](https://vercel.com/).
+Personal portfolio of Sonu Kumar, live at [sonudev.vercel.app](https://sonudev.vercel.app/).
 
-</div>
+Built with [Next.js 13](https://nextjs.org/) (App Router), [Tailwind CSS](https://tailwindcss.com/), [Contentlayer](https://contentlayer.dev/) and [Upstash Redis](https://upstash.com/), deployed on [Vercel](https://vercel.com/).
 
-<br/>
+## Pages
 
+| Route              | What it is                                                                  |
+| ------------------ | --------------------------------------------------------------------------- |
+| `/`                | Home: hero, about, experience timeline, skills, contact CTA, CV download    |
+| `/projects`        | Project list from `content/projects/*.mdx`, with view counts from Redis     |
+| `/projects/[slug]` | Project write-up (MDX); each visit is counted via `pages/api/incr.ts`       |
+| `/contact`         | Email, GitHub and X links                                                   |
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/upstash/clone?demo-title=Next.js%20Portfolio%20with%20Pageview%20Counter&demo-description=Portfolio%20site%20with%20pageview%20counter%2C%20built%20with%20Next.js%2013%20App%20Router%2C%20Contentlayer%2C%20and%20Upstash%20Redis.&demo-url=https%3A%2F%2Fchronark.com%2F&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F1DA8n5a6WaP9p1FXf9LmUY%2Fc6264fa2732355787bf657df92dda8a1%2FCleanShot_2023-04-17_at_14.17.37.png&project-name=Next.js%20Portfolio%20with%20Pageview%20Counter&repository-name=nextjs-portfolio-pageview-counter&repository-url=https%3A%2F%2Fgithub.com%2Fchronark%2Fchronark.com&from=templates&integration-ids=oac_V3R1GIpkoJorr6fqyiwdhl17)
+The old `/blogs`, `/experience`, `/skills` and `/resume` routes permanently redirect to `/` (see `next.config.mjs`).
 
-## Running Locally
+## Project structure
 
-
-```sh-session
-git clone https://github.com/Sonupandit9693/sonu.dev.git
-cd sonu.dev
+```
+app/
+  page.tsx               Home page (server component)
+  data/profile.ts        All home page content: profile, experience, skills
+  components/home/       Home page sections
+  components/nav.tsx     Shared navigation
+  projects/              Project list and detail pages
+  contact/               Contact page
+  sitemap.ts, robots.ts  SEO routes
+content/projects/        Project write-ups (MDX, via Contentlayer)
+pages/api/incr.ts        Edge function that increments project view counts
+public/sonu_kumar.pdf    CV linked from the site
 ```
 
+## Editing content
 
-Create a `.env` file similar to [`.env.example`](https://github.com/Sonupandit9693/sonu.dev/blob/main/.env.example).
+- **Profile, experience, skills:** edit `app/data/profile.ts`. The hero shows `currentRole` and `company` from there.
+- **Projects:** add or edit an `.mdx` file in `content/projects/`. Set `published: true` in the frontmatter to list it.
+- **CV:** replace `public/sonu_kumar.pdf`.
+- **Social preview image:** `public/og.png` (1200×630).
 
-Then install dependencies and run the development server:
-```sh-session
+## Running locally
+
+Requires Node.js 18+ and pnpm.
+
+```sh
+git clone https://github.com/Sonupandit9693/sonu.dev.git
+cd sonu.dev
 pnpm install
 pnpm dev
 ```
 
-## Blog editor image storage
+Then open http://localhost:3000.
 
-The blog editor uploads banner and inline images through the authenticated `/api/upload` route. Configure an S3 bucket in `.env` before uploading:
+### Environment variables
 
-```dotenv
-S3_REGION="your-region"
-S3_BUCKET="your-bucket"
-S3_ACCESS_KEY="your-access-key"
-S3_ACCESS_SECRET_KEY="your-secret-key"
-```
+Copy `.env.example` to `.env`. Only Upstash is used:
 
-The access key variables may be omitted when the server runs with an AWS IAM role. Use credentials restricted to the configured bucket, and keep real credentials out of source control. Uploaded image URLs are served by `/api/files/:name`.
+| Variable                   | Purpose                              |
+| -------------------------- | ------------------------------------ |
+| `UPSTASH_REDIS_REST_URL`   | Upstash Redis REST endpoint          |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis REST token             |
 
+Both are optional locally: without them the site builds and runs, and view counts show as 0.
 
-## Cloning / Forking
+## Scripts
 
-Please remove all of my personal information (projects, images, etc.) before deploying your own version of this site.
+| Command      | What it does                         |
+| ------------ | ------------------------------------ |
+| `pnpm dev`   | Start the dev server                 |
+| `pnpm build` | Production build                     |
+| `pnpm start` | Serve the production build           |
+| `pnpm fmt`   | Lint and format with Rome            |
+
+## Credits
+
+Originally based on [chronark.com](https://github.com/chronark/chronark.com) by Andreas Thomas.
+
+## License
+
+See [LICENSE](LICENSE).

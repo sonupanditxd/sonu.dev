@@ -1,10 +1,26 @@
 "use client";
-import { ArrowLeft, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
+
+const navLinks = [
+	{ href: "/", label: "Home" },
+	{ href: "/projects", label: "Projects" },
+	{ href: "/contact", label: "Contact" },
+] as const;
+
+const focusRing =
+	"rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-200 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+
+function isActive(pathname: string | null, href: string): boolean {
+	if (!pathname) return false;
+	return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
 
 export const Navigation: React.FC = () => {
 	const ref = useRef<HTMLElement>(null);
+	const pathname = usePathname();
 	const [isIntersecting, setIntersecting] = useState(true);
 	const [menuOpen, setMenuOpen] = useState(false);
 
@@ -18,69 +34,87 @@ export const Navigation: React.FC = () => {
 		return () => observer.disconnect();
 	}, []);
 
-	const navLinks = [
-		{ href: "/projects", label: "Projects" },
-		{ href: "/contact", label: "Contact" },
-	];
-
 	return (
 		<header ref={ref}>
 			<div
-				className={`fixed inset-x-0 top-0 z-50 backdrop-blur duration-200 border-b ${
-					isIntersecting
-						? "bg-zinc-900/0 border-transparent"
-						: "bg-zinc-900/50 border-zinc-800"
+				className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur duration-200 ${
+					isIntersecting && !menuOpen
+						? "border-transparent bg-zinc-900/0"
+						: "border-zinc-800 bg-zinc-900/80"
 				}`}
 			>
-				<div className="container flex items-center justify-between p-6 mx-auto">
-					{/* Back Button */}
+				<nav
+					aria-label="Main"
+					className="container mx-auto flex items-center justify-between p-6"
+				>
 					<Link
 						href="/"
-						className="text-zinc-300 hover:text-zinc-100 duration-200"
+						className={`font-display text-lg text-zinc-100 duration-200 hover:text-white ${focusRing}`}
 					>
-						<ArrowLeft className="w-6 h-6" />
+						Sonu Kumar
 					</Link>
 
-					{/* Desktop Links */}
-					<div className="hidden md:flex gap-8 items-center">
-						{navLinks.map((link) => (
-							<Link
-								key={link.href}
-								href={link.href}
-								className="text-zinc-400 hover:text-zinc-100 duration-200"
-							>
-								{link.label}
-							</Link>
-						))}
-					</div>
+					{/* Desktop links */}
+					<ul className="hidden items-center gap-8 md:flex">
+						{navLinks.map((link) => {
+							const active = isActive(pathname, link.href);
+							return (
+								<li key={link.href}>
+									<Link
+										href={link.href}
+										aria-current={active ? "page" : undefined}
+										className={`duration-200 hover:text-zinc-100 ${
+											active ? "text-zinc-100" : "text-zinc-400"
+										} ${focusRing}`}
+									>
+										{link.label}
+									</Link>
+								</li>
+							);
+						})}
+					</ul>
 
-					{/* Mobile Menu Button & Profile */}
-					<div className="flex items-center gap-4 md:hidden">
-						<button
-							className="text-zinc-400 hover:text-zinc-100"
-							onClick={() => setMenuOpen(!menuOpen)}
-						>
-							{menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-						</button>
-					</div>
-				</div>
+					{/* Mobile menu button */}
+					<button
+						type="button"
+						className={`p-1 text-zinc-300 hover:text-zinc-100 md:hidden ${focusRing}`}
+						aria-label={menuOpen ? "Close menu" : "Open menu"}
+						aria-expanded={menuOpen}
+						aria-controls="mobile-menu"
+						onClick={() => setMenuOpen((open) => !open)}
+					>
+						{menuOpen ? (
+							<X aria-hidden="true" className="h-6 w-6" />
+						) : (
+							<Menu aria-hidden="true" className="h-6 w-6" />
+						)}
+					</button>
+				</nav>
 
-				{/* Mobile Dropdown Menu */}
+				{/* Mobile dropdown */}
 				{menuOpen && (
-					<div className="md:hidden px-6 pb-6 pt-0">
-						<div className="flex flex-col space-y-4">
-							{navLinks.map((link) => (
-								<Link
-									key={link.href}
-									href={link.href}
-									className="text-zinc-400 hover:text-zinc-100 duration-200"
-									onClick={() => setMenuOpen(false)}
-								>
-									{link.label}
-								</Link>
-							))}
-						</div>
-					</div>
+					<ul
+						id="mobile-menu"
+						className="flex flex-col gap-1 px-4 pb-6 md:hidden"
+					>
+						{navLinks.map((link) => {
+							const active = isActive(pathname, link.href);
+							return (
+								<li key={link.href}>
+									<Link
+										href={link.href}
+										aria-current={active ? "page" : undefined}
+										className={`block px-2 py-2 duration-200 hover:text-zinc-100 ${
+											active ? "text-zinc-100" : "text-zinc-400"
+										} ${focusRing}`}
+										onClick={() => setMenuOpen(false)}
+									>
+										{link.label}
+									</Link>
+								</li>
+							);
+						})}
+					</ul>
 				)}
 			</div>
 		</header>

@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+	title: "Projects",
+	description:
+		"Projects by Sonu Kumar: some from work, some built independently.",
+	alternates: { canonical: "/projects" },
+};
+
 export default function ProjectsLayout({
 	children,
 }: { children: React.ReactNode }) {

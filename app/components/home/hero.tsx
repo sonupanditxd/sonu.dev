@@ -32,11 +32,7 @@ export function Hero() {
 						<Link href="/contact" className={buttonClass("secondary")}>
 							Contact
 						</Link>
-						<a
-							href={profile.cvPath}
-							download
-							className={buttonClass("ghost")}
-						>
+						<a href={profile.cvPath} download className={buttonClass("ghost")}>
 							<Download aria-hidden="true" className="h-4 w-4" />
 							Download CV
 						</a>
