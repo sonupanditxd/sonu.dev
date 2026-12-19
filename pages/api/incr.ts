@@ -1,6 +1,9 @@
 import { Redis } from "@upstash/redis";
 import { NextRequest, NextResponse } from "next/server";
 
+const redisConfigured = Boolean(
+	process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN,
+);
 const redis = Redis.fromEnv();
 export const config = {
 	runtime: "edge",
@@ -9,6 +12,10 @@ export const config = {
 export default async function incr(req: NextRequest): Promise<NextResponse> {
 	if (req.method !== "POST") {
 		return new NextResponse("use POST", { status: 405 });
+	}
+	// Without Redis (e.g. local builds) there is nothing to count.
+	if (!redisConfigured) {
+		return new NextResponse(null, { status: 204 });
 	}
 	if (req.headers.get("Content-Type") !== "application/json") {
 		return new NextResponse("must be json", { status: 400 });
@@ -39,7 +46,7 @@ export default async function incr(req: NextRequest): Promise<NextResponse> {
 			ex: 24 * 60 * 60,
 		});
 		if (!isNew) {
-			new NextResponse(null, { status: 202 });
+			return new NextResponse(null, { status: 202 });
 		}
 	}
 	await redis.incr(["pageviews", "projects", slug].join(":"));

@@ -4,7 +4,6 @@ import { allProjects } from "contentlayer/generated";
 import { Mdx } from "@/app/components/mdx";
 import { profile } from "@/app/data/profile";
 import { Header } from "./header";
-import "./mdx.css";
 import { ReportView } from "./view";
 import { Redis } from "@upstash/redis";
 

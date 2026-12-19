@@ -1,4 +1,8 @@
 import "../global.css";
+// Code-block styles for project write-ups. Loaded globally (rules are scoped to
+// rehype-pretty-code attributes) so prefetching a project page never preloads
+// a stylesheet the current page does not use.
+import "./projects/[slug]/mdx.css";
 import { Inter } from "@next/font/google";
 import LocalFont from "@next/font/local";
 import { Metadata } from "next";
@@ -79,15 +83,13 @@ export default function RootLayout({
 			className={[inter.variable, calSans.variable].join(" ")}
 			suppressHydrationWarning
 		>
-			<head>
-				<Analytics />
-			</head>
 			<body
 				className={`bg-zinc-50 text-zinc-900 antialiased dark:bg-black dark:text-zinc-100 ${
 					process.env.NODE_ENV === "development" ? "debug-screens" : ""
 				}`}
 			>
 				<ThemeProvider>{children}</ThemeProvider>
+				<Analytics />
 			</body>
 		</html>
 	);

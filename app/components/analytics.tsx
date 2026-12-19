@@ -1,15 +1,16 @@
-"use client";
+import Script from "next/script";
 
+/** Beam analytics, loaded after hydration and only when a token is configured. */
 export function Analytics() {
 	const token = process.env.NEXT_PUBLIC_BEAM_TOKEN;
 	if (!token) {
 		return null;
 	}
 	return (
-		<script
+		<Script
 			src="https://beamanalytics.b-cdn.net/beam.min.js"
 			data-token={token}
-			async
+			strategy="afterInteractive"
 		/>
 	);
 }
