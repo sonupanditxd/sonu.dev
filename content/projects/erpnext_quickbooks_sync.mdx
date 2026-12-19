@@ -1,29 +1,22 @@
 ---
-title: Two-way ERPNext Accounting Sync
-description: A two-way sync between ERPNext and a cloud accounting platform covering sales, purchases, banking, multi-currency and US sales tax, backed by 797 tests and a cross-system balance check.
+title: Keeping ERPNext and QuickBooks Online in Sync
+description: A two-way sync between ERPNext and QuickBooks Online for sales, purchases, banking, multi-currency and US sales tax, backed by 797 tests and a balance check across both systems.
 date: "2026-12-01"
 published: true
 ---
 
-## Problem
+## The problem
 
-The business kept its books in two systems: ERPNext and a cloud accounting platform. Sales, purchases and banking had to stay consistent in both directions, across multiple currencies and with US sales tax. A record created on one side could be edited on the other, and a naive sync loops back on itself. Without a check, a missed or failed record can go unnoticed and leave the two ledgers disagreeing.
+A business kept its accounts in two places: ERPNext, the software it runs on, and QuickBooks Online, a widely used accounting app. Every sale, purchase and bank entry had to appear in both, in more than one currency, with US sales tax handled correctly. The tricky part is that a change made on one side can bounce back and forth forever, and a record that quietly fails lets the two sets of books drift apart.
 
-## What I built
+## What I did
 
-I designed and directed a two-way accounting sync in Python on Frappe v15, using the accounting platform's API.
+Starting from an existing connector, I designed and directed a full two-way sync, in Python on Frappe (the framework ERPNext is built on). It handles conflicts when the same record changes on both sides, and it has loop prevention, so a change it copies across isn’t copied back again. I added a balance check that compares the two systems, a dashboard showing what synced and what didn’t, and one-click retry for anything that failed.
 
-- **Coverage:** sales, purchases, banking, multi-currency and US sales tax.
-- **Correctness:** conflict handling for records changed on both sides, and loop prevention so a synced change is not sent back again.
-- **Visibility:** a cross-system balance check, a sync dashboard, and one-click retry, so failures are visible and fixable instead of silent.
-- **Go-live:** a runbook covering cut-over and rollback.
+I ran the development with AI coding assistants under rules I set: every change starts from an issue, runs on a separate test site, any data repair is tried as a dry run and needs my approval, and I review and merge every pull request myself.
 
-The work was AI-assisted, under engineering rules I set and enforced: issue-first work, an isolated test site, dry-run data repairs that needed my approval, and every pull request reviewed and merged by me.
+## What changed
 
-## Results
+The sync is backed by 797 automated tests. I tested every flow on a sandbox, and all balances matched except one known sample-data record. When the two systems disagree, the balance check shows it, and failures can be fixed instead of going unnoticed. I wrote a runbook for go-live: a step-by-step plan for switching over, and for rolling back if needed.
 
-- A test suite of **797 automated tests**.
-- Balances can be checked across both systems, so a mismatch shows up instead of hiding.
-- A documented go-live path with a rollback plan.
-
-**Stack:** Python, Frappe v15, ERPNext, REST APIs
+**Stack:** Python, Frappe v15, ERPNext, QuickBooks Online API

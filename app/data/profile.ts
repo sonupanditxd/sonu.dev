@@ -9,10 +9,14 @@ export type SocialLink = {
 
 export type Profile = {
 	name: string;
+	/** Used for the page description and structured data. */
 	headline: string;
+	/** Plain-English line shown under the name in the hero. */
+	heroLine: string;
 	/** Current role. Kept in one place so it can be changed later. */
 	currentRole: { title: string; company: string };
-	about: string;
+	/** About section, one string per paragraph. */
+	about: string[];
 	email: string;
 	cvPath: string;
 	photo: { src: string; alt: string };
@@ -33,6 +37,9 @@ export type Experience = {
 	start: DatePoint;
 	/** Undefined while this is the current role. */
 	end?: DatePoint;
+	/** A short story paragraph: where it started, what I did, what changed. */
+	story: string;
+	/** At most three short lines. */
 	highlights: string[];
 	tech: string[];
 };
@@ -46,8 +53,11 @@ export const profile: Profile = {
 	headline:
 		"Software Engineer · Frappe / ERPNext · Accounting integrations and AI-assisted engineering",
 	currentRole: { title: "ERPNext Developer", company: "8848 Digital LLP" },
-	about:
-		"I’m a Frappe/ERPNext engineer at 8848 Digital LLP, where I build integrations and accounting modules for clients in healthcare, jewellery and bullion, e-commerce and logistics. In 2026 I logged over 1,800 hours across 12 projects. My largest was an end-to-end EMR ↔ ERPNext accounting integration that I took from analysis to production and then handed over to new team members. I also designed and directed a two-way ERPNext ↔ QuickBooks Online sync covering sales, purchases, banking, multi-currency and US sales tax, backed by 797 tests, a balance check across both systems, and a go-live runbook with rollback. I like hard data problems: reconciling every balance, tracing every mismatch to its root cause, and making failures visible instead of silent.",
+	heroLine: "I connect business systems and make sure their accounts add up.",
+	about: [
+		"I’m an ERPNext developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023. My clients work in jewellery and bullion, e-commerce and logistics, and in 2026 I spent more than 1,800 hours across 12 projects.",
+		"The part I enjoy most is the detective work: making every balance match, finding out exactly why a number is wrong, and making sure problems show up instead of hiding.",
+	],
 	email: "sonukumarcode@gmail.com",
 	cvPath: "/sonu_kumar.pdf",
 	photo: { src: "/profile.jpeg", alt: "Portrait of Sonu Kumar" },
@@ -105,14 +115,12 @@ export const experiences: Experience[] = [
 		role: profile.currentRole.title,
 		company: profile.currentRole.company,
 		start: { iso: "2025-12", label: "Dec 2025" },
+		story:
+			"I joined 8848 Digital in December 2025 to build ERPNext projects for clients. My largest was connecting a US jewellery client’s EMR system to ERPNext, with money in US dollars, euros, Ethiopian birr and other currencies. I took it from analysis to production and then handed it over to new teammates. Starting from an existing connector, I designed and directed a full two-way sync with QuickBooks Online, a widely used accounting app; for that work I used AI coding assistants under rules I set. I also moved a marketplace integration into a shared connector design with shipping, fixed payment-gateway failures, wrote root cause analyses for production issues, and onboarded a new developer and consultant.",
 		highlights: [
-			"Designed and directed a two-way ERPNext ↔ QuickBooks Online accounting sync (Python, Frappe v15, QBO API) covering sales, purchases, banking, multi-currency and US sales tax, with conflict handling and loop prevention.",
-			"Built a cross-system balance check, a sync dashboard and one-click retry so failures are visible and fixable; grew the test suite to 797 tests and wrote the go-live runbook with cut-over and rollback.",
-			"Ran AI-assisted development under engineering rules I set and enforced: issue-first work, an isolated test site, dry-run data repairs needing my approval, and every pull request reviewed and merged by me.",
-			"Owned an end-to-end EMR ↔ ERPNext accounting integration (invoices, journal entries, COGS, payment reconciliation) from analysis to production, then refactored it into a config-driven sync engine with change detection and cancel-and-recreate.",
-			"Optimised a Consolidated Trial Balance report on ~14M general-ledger rows with zero mismatches across 55,040 validation checks.",
-			"Built a metal accounting module (hedge fixing, gold/silver journal entries, metal units, statement of account) and moved a marketplace integration into a shared connector architecture with shipping and payment-gateway fixes.",
-			"Wrote root cause analyses for production issues and onboarded a new developer and consultant through knowledge-transfer sessions.",
+			"797 automated tests behind the QuickBooks Online sync, plus a step-by-step go-live and rollback plan",
+			"Made a consolidated trial balance report faster on ~14M ledger rows, with zero mismatches across 55,040 checks",
+			"Built a metal accounting module for gold and silver: hedge fixing, journal entries and statements",
 		],
 		tech: [
 			"Python",
@@ -126,25 +134,25 @@ export const experiences: Experience[] = [
 		],
 	},
 	{
-		role: "Software Engineer – Applied AI & Backend Systems",
+		role: "Software Engineer",
 		company: "Cyfuture India Pvt Ltd",
 		start: { iso: "2024-07", label: "Jul 2024" },
 		end: { iso: "2025-12-22", label: "Dec 2025" },
+		story:
+			"At Cyfuture I worked full-time on one large project: ERP software for a central government ministry. I designed and deployed it for more than 8,000 people using it at the same time, and it passed central-level audits. I automated payroll, from spotting which perks policy applies to splitting salaries across projects, which cut manual effort by 80% without losing accuracy. I also built a Pay Fixation system, which works out new pay after promotions and increments, including backdated amounts and foreign allowances, for more than 1,500 employees. When the database (MariaDB) struggled with large volumes of data, I tuned its queries and settings until it ran up to 100× faster.",
 		highlights: [
-			"Led development of a RAG-based enterprise knowledge platform using LangChain, the Qdrant vector database and LLM APIs, architected as modular FastAPI microservices.",
-			"Architected and deployed enterprise ERP solutions on Frappe Framework and ERPNext serving 4,000+ users.",
-			"Built payroll and financial management systems with bulk arrear processing, GST compliance reporting and Ind AS 116 compliant property management.",
-			"Optimised MariaDB performance through indexing strategies and query optimisation, improving dashboard response times.",
+			"Multi-currency property management following Ind AS 116, the accounting standard for leases, with automatic lease schedules, depreciation and rent checks",
+			"Reconciliation and reporting tools for TDS and GST tax compliance, income and expenditure, and ageing (how long amounts have been outstanding), with interactive dashboards that handle 1,000+ records at once",
+			"An automated lead extraction system that cut manual work by 70% and made CRM work faster",
 		],
 		tech: [
 			"Python",
-			"FastAPI",
-			"LangChain",
-			"Qdrant",
-			"LLM APIs",
 			"Frappe",
 			"ERPNext",
+			"JavaScript",
 			"MariaDB",
+			"Ind AS 116",
+			"GST/TDS",
 		],
 	},
 	{
@@ -152,10 +160,11 @@ export const experiences: Experience[] = [
 		company: "Extension Technologies Pvt Ltd",
 		start: { iso: "2023-07", label: "Jul 2023" },
 		end: { iso: "2024-06", label: "Jun 2024" },
+		story:
+			"This was where my career as a developer started. One of my main pieces of work was making ERPNext and Zoho work together: I built the go-between software (middleware) that passed customer and HR details across in real time. I connected ERPNext to WhatsApp Business, Shopify and Unicommerce, so new leads and orders arrived automatically instead of being typed in. Frappe’s built-in email had limits, so I built a separate email app in React that brought the team’s email into the ERP.",
 		highlights: [
-			"Developed middleware for ERPNext and Zoho integration, delivering CRM/HRMS metadata in real time to auto-rendered UIs.",
-			"Integrated WhatsApp Business, Shopify and Unicommerce APIs for automated lead and order synchronisation.",
-			"Built an email application with React, Vite and shadcn/ui to work around Frappe’s IMAP/POP3 limitations, centralising email inside the ERP.",
+			"Added secure DocuSign sign-in (OAuth) so documents could be signed inside approval workflows",
+			"Set up event-driven workflows and scheduled jobs to automate routine business tasks",
 		],
 		tech: ["Python", "ERPNext", "Frappe", "React", "REST APIs", "OAuth"],
 	},
@@ -164,17 +173,25 @@ export const experiences: Experience[] = [
 export const skills: SkillGroup[] = [
 	{
 		category: "ERP & Accounting",
-		skills: ["Frappe", "ERPNext", "Accounting integrations", "GL / reporting"],
+		skills: [
+			"Frappe",
+			"ERPNext",
+			"Accounting integrations",
+			"GL / reporting",
+			"Payroll",
+			"Ind AS 116",
+			"GST / TDS",
+		],
 	},
 	{ category: "Languages", skills: ["Python", "JavaScript", "SQL"] },
 	{
 		category: "Backend & APIs",
-		skills: ["FastAPI", "Flask", "REST integrations", "Payment gateways"],
+		skills: ["FastAPI", "REST integrations", "Payment gateways"],
 	},
-	{ category: "Data", skills: ["MariaDB", "PostgreSQL", "Redis", "Qdrant"] },
+	{ category: "Data", skills: ["MariaDB", "PostgreSQL", "Redis"] },
 	{
 		category: "AI & Tooling",
-		skills: ["LLM APIs", "RAG", "AI-assisted engineering workflows"],
+		skills: ["LLM APIs", "AI-assisted engineering workflows"],
 	},
 	{ category: "Frontend", skills: ["React", "Next.js", "Tailwind"] },
 ];

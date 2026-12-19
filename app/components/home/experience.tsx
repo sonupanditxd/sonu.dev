@@ -47,7 +47,14 @@ export function Experience() {
 							{job.company}
 						</p>
 
-						<ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 marker:text-zinc-400 dark:marker:text-zinc-600">
+						<p className="mt-4 max-w-prose text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+							{job.story}
+						</p>
+
+						<ul
+							aria-label="Highlights"
+							className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 marker:text-zinc-400 dark:marker:text-zinc-600"
+						>
 							{job.highlights.map((item) => (
 								<li key={item}>{item}</li>
 							))}

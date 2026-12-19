@@ -10,9 +10,11 @@ export function About() {
 					<h2 id="about-title" className={sectionTitleClass}>
 						About
 					</h2>
-					<p className="mt-6 max-w-prose text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg sm:leading-relaxed">
-						{profile.about}
-					</p>
+					<div className="mt-6 max-w-prose space-y-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg sm:leading-relaxed">
+						{profile.about.map((paragraph) => (
+							<p key={paragraph}>{paragraph}</p>
+						))}
+					</div>
 				</div>
 				<Image
 					src={profile.photo.src}

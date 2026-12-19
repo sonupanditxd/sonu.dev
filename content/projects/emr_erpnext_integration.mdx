@@ -1,25 +1,20 @@
 ---
-title: EMR ↔ ERPNext Accounting Integration
-description: An end-to-end accounting integration between an EMR system and ERPNext, taken from analysis to production and then refactored into a config-driven sync engine.
+title: Connecting a Client’s EMR System to ERPNext
+description: An accounting integration that brings a US jewellery client’s EMR data into ERPNext across US dollars, euros, Ethiopian birr and other currencies, taken from analysis to production.
 date: "2026-06-01"
 published: true
 ---
 
-## Problem
+## The problem
 
-Financial activity recorded in an EMR (electronic medical records) system had to reach ERPNext as correct accounting entries: invoices, journal entries, cost of goods sold and payment reconciliation. Records change after they are first created, so the integration had to follow those changes without double-posting or leaving stale entries in the ledger.
+A US-based jewellery client needed the data in its EMR system to reach its accounts in ERPNext. Invoices, journal entries, the cost of goods sold and payment matching all had to land correctly. The business deals in US dollars, euros, Ethiopian birr and other currencies, so every amount also had to be right in the right currency. And records could change after they were first sent.
 
-## What I built
+## What I did
 
-I owned the integration end to end, from analysis to production.
+I owned it from start to finish: working out what was needed, building it and taking it to production. Once it was running, I rebuilt it as a sync engine driven by settings, so handling a new kind of record is a configuration change, not new code. It notices when a record has changed and, if it was already posted, cancels the old entry and creates a fresh one so the books stay clean.
 
-- **Accounting flows:** invoices, journal entries, COGS and payment reconciliation from the EMR into ERPNext.
-- **Sync engine:** after the first release I refactored the integration into a config-driven sync engine, so mappings are configuration rather than code.
-- **Change handling:** change detection, plus cancel-and-recreate for records that change after posting, so ERPNext stays consistent with the source.
+## What changed
 
-## Results
-
-- The integration runs in production. It was my largest project at 8848 Digital LLP.
-- I handed it over to new team members through knowledge-transfer sessions.
+It’s my largest project so far, and it went all the way to production. Afterwards I handed it over to new team members and walked them through how it works.
 
 **Stack:** Python, Frappe, ERPNext, MariaDB, REST APIs

@@ -24,7 +24,7 @@ export function Hero() {
 						{profile.name}
 					</h1>
 					<p className="mt-6 text-balance text-lg font-medium leading-snug text-zinc-800 dark:text-zinc-200 sm:text-xl">
-						{profile.headline}
+						{profile.heroLine}
 					</p>
 					<p className="mt-3 text-base text-zinc-600 dark:text-zinc-400">
 						{profile.currentRole.title} @ {profile.currentRole.company}
