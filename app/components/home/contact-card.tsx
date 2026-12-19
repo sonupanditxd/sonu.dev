@@ -29,11 +29,11 @@ export function ContactCard() {
 
 					<a
 						href={`mailto:${profile.email}`}
-						className="mx-auto mt-6 flex w-fit max-w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 font-medium text-zinc-950 transition-colors duration-200 hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900"
+						className="mt-6 inline-flex max-w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 font-medium text-zinc-950 transition-colors duration-200 hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900"
 					>
 						<Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
 						{/* If it must wrap, wrap before the "@" rather than mid-word. */}
-						<span className="text-center">
+						<span className="-translate-y-0.5 text-center">
 							{profile.email.split("@")[0]}
 							<wbr />@{profile.email.split("@")[1]}
 						</span>
