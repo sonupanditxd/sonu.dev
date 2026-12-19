@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import { useMousePosition } from "@/util/mouse";
+import { useTheme } from "next-themes";
 
 interface ParticlesProps {
 	className?: string;
@@ -23,20 +24,36 @@ export default function Particles({
 	const context = useRef<CanvasRenderingContext2D | null>(null);
 	const circles = useRef<any[]>([]);
 	const mousePosition = useMousePosition();
+	const { resolvedTheme } = useTheme();
+	// RGB of the particles: graphite on the light theme, white on the dark one.
+	const rgb = useRef("255, 255, 255");
+	// Dark dots on a light background read fainter than light-on-dark; compensate.
+	const alphaScale = useRef(1);
 	const mouse = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 	const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
 	const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1;
+
+	const rafId = useRef<number | null>(null);
+	const reducedMotion = useRef(false);
 
 	useEffect(() => {
 		if (canvasRef.current) {
 			context.current = canvasRef.current.getContext("2d");
 		}
+		reducedMotion.current = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
 		initCanvas();
-		animate();
+		if (!reducedMotion.current) {
+			animate();
+		}
 		window.addEventListener("resize", initCanvas);
 
 		return () => {
 			window.removeEventListener("resize", initCanvas);
+			if (rafId.current !== null) {
+				window.cancelAnimationFrame(rafId.current);
+			}
 		};
 	}, []);
 
@@ -47,6 +64,17 @@ export default function Particles({
 	useEffect(() => {
 		initCanvas();
 	}, [refresh]);
+
+	useEffect(() => {
+		const light = resolvedTheme === "light";
+		rgb.current = light ? "24, 24, 27" : "255, 255, 255";
+		alphaScale.current = light ? 1.6 : 1;
+		// The animated loop picks up the new colour on its next frame; a static
+		// (reduced-motion) frame has to be redrawn.
+		if (reducedMotion.current) {
+			initCanvas();
+		}
+	}, [resolvedTheme]);
 
 	const initCanvas = () => {
 		resizeCanvas();
@@ -124,7 +152,10 @@ export default function Particles({
 			context.current.translate(translateX, translateY);
 			context.current.beginPath();
 			context.current.arc(x, y, size, 0, 2 * Math.PI);
-			context.current.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+			context.current.fillStyle = `rgba(${rgb.current}, ${Math.min(
+				1,
+				alpha * alphaScale.current,
+			)})`;
 			context.current.fill();
 			context.current.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -150,6 +181,11 @@ export default function Particles({
 		const particleCount = quantity;
 		for (let i = 0; i < particleCount; i++) {
 			const circle = circleParams();
+			// With reduced motion we draw a single static frame, so show each
+			// particle at its final opacity instead of fading it in.
+			if (reducedMotion.current) {
+				circle.alpha = circle.targetAlpha;
+			}
 			drawCircle(circle);
 		}
 	};
@@ -223,7 +259,7 @@ export default function Particles({
 				);
 			}
 		});
-		window.requestAnimationFrame(animate);
+		rafId.current = window.requestAnimationFrame(animate);
 	};
 
 	return (

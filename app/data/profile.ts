@@ -1,0 +1,203 @@
+// Single source of truth for the home page content.
+// Older-role details come from the former app/experience/data/experiences.ts.
+
+export type SocialLink = {
+	label: "GitHub" | "LinkedIn" | "X" | "Email";
+	href: string;
+	handle: string;
+};
+
+export type Profile = {
+	name: string;
+	/** Used for the page description and structured data. */
+	headline: string;
+	/** Plain-English line shown under the name in the hero. */
+	heroLine: string;
+	/** Current role. Kept in one place so it can be changed later. */
+	currentRole: { title: string; company: string };
+	/** About section, one string per paragraph. */
+	about: string[];
+	email: string;
+	cvPath: string;
+	photo: { src: string; alt: string };
+	siteUrl: string;
+	twitterHandle: string;
+	socials: SocialLink[];
+};
+
+export type DatePoint = {
+	/** ISO date or year-month for <time dateTime>. */
+	iso?: string;
+	label: string;
+};
+
+export type Experience = {
+	role: string;
+	company: string;
+	start: DatePoint;
+	/** Undefined while this is the current role. */
+	end?: DatePoint;
+	/** A short story paragraph: where it started, what I did, what changed. */
+	story: string;
+	/** At most three short lines. */
+	highlights: string[];
+	tech: string[];
+};
+
+export type Highlight = { value: string; label: string; detail: string };
+
+export type SkillGroup = { category: string; skills: string[] };
+
+export const profile: Profile = {
+	name: "Sonu Kumar",
+	headline:
+		"Software Engineer · Frappe / ERPNext · Accounting integrations and AI-assisted engineering",
+	currentRole: { title: "ERPNext Developer", company: "8848 Digital LLP" },
+	heroLine: "I connect business systems and make sure their accounts add up.",
+	about: [
+		"I’m an ERPNext developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023. My clients work in jewellery and bullion, e-commerce and logistics, and in 2026 I spent more than 1,800 hours across 12 projects.",
+		"The part I enjoy most is the detective work: making every balance match, finding out exactly why a number is wrong, and making sure problems show up instead of hiding.",
+	],
+	email: "sonukumarcode@gmail.com",
+	cvPath: "/sonu_kumar.pdf",
+	photo: { src: "/profile.jpeg", alt: "Portrait of Sonu Kumar" },
+	siteUrl: "https://sonudev.vercel.app",
+	twitterHandle: "@SonuKum29372459",
+	socials: [
+		{
+			label: "GitHub",
+			href: "https://github.com/sonupanditxd",
+			handle: "sonupanditxd",
+		},
+		{
+			label: "LinkedIn",
+			href: "https://www.linkedin.com/in/sonukumarpandit/",
+			handle: "sonukumarpandit",
+		},
+		{
+			label: "X",
+			href: "https://x.com/SonuKum29372459",
+			handle: "@SonuKum29372459",
+		},
+		{
+			label: "Email",
+			href: "mailto:sonukumarcode@gmail.com",
+			handle: "sonukumarcode@gmail.com",
+		},
+	],
+};
+
+export const highlights: Highlight[] = [
+	{
+		value: "797",
+		label: "automated tests",
+		detail: "QuickBooks Online sync",
+	},
+	{
+		value: "~14M",
+		label: "GL rows",
+		detail: "Report optimisation, 0 mismatches in 55,040 checks",
+	},
+	{
+		value: "12",
+		label: "projects",
+		detail: "1,800+ hours in 2026",
+	},
+	{
+		value: "3.5+",
+		label: "years",
+		detail: "Professional experience since Jul 2023",
+	},
+];
+
+export const experiences: Experience[] = [
+	{
+		role: profile.currentRole.title,
+		company: profile.currentRole.company,
+		start: { iso: "2025-12", label: "Dec 2025" },
+		story:
+			"I joined 8848 Digital in December 2025 to build ERPNext projects for clients. My largest was connecting a US jewellery client’s EMR system to ERPNext, with money in US dollars, euros, Ethiopian birr and other currencies. I took it from analysis to production and then handed it over to new teammates. Starting from an existing connector, I designed and directed a full two-way sync with QuickBooks Online, a widely used accounting app; for that work I used AI coding assistants under rules I set. I also moved a marketplace integration into a shared connector design with shipping, fixed payment-gateway failures, wrote root cause analyses for production issues, and onboarded a new developer and consultant.",
+		highlights: [
+			"797 automated tests behind the QuickBooks Online sync, plus a step-by-step go-live and rollback plan",
+			"Made a consolidated trial balance report faster on ~14M ledger rows, with zero mismatches across 55,040 checks",
+			"Built a metal accounting module for gold and silver: hedge fixing, journal entries and statements",
+		],
+		tech: [
+			"Python",
+			"Frappe",
+			"ERPNext",
+			"MariaDB",
+			"PostgreSQL",
+			"JavaScript",
+			"REST APIs",
+			"QuickBooks Online API",
+		],
+	},
+	{
+		role: "Software Engineer",
+		company: "Cyfuture India Pvt Ltd",
+		start: { iso: "2024-07", label: "Jul 2024" },
+		end: { iso: "2025-12-22", label: "Dec 2025" },
+		story:
+			"At Cyfuture I worked full-time on one large project: ERP software for a central government ministry. I designed and deployed it for more than 8,000 people using it at the same time, and it passed central-level audits. I automated payroll, from spotting which perks policy applies to splitting salaries across projects, which cut manual effort by 80% without losing accuracy. I also built a Pay Fixation system, which works out new pay after promotions and increments, including backdated amounts and foreign allowances, for more than 1,500 employees. When the database (MariaDB) struggled with large volumes of data, I tuned its queries and settings until it ran up to 100× faster.",
+		highlights: [
+			"Multi-currency property management following Ind AS 116, the accounting standard for leases, with automatic lease schedules, depreciation and rent checks",
+			"Reconciliation and reporting tools for TDS and GST tax compliance, income and expenditure, and ageing (how long amounts have been outstanding), with interactive dashboards that handle 1,000+ records at once",
+			"An automated lead extraction system that cut manual work by 70% and made CRM work faster",
+		],
+		tech: [
+			"Python",
+			"Frappe",
+			"ERPNext",
+			"JavaScript",
+			"MariaDB",
+			"Ind AS 116",
+			"GST/TDS",
+		],
+	},
+	{
+		role: "Software Developer",
+		company: "Extension Technologies Pvt Ltd",
+		start: { iso: "2023-07", label: "Jul 2023" },
+		end: { iso: "2024-06", label: "Jun 2024" },
+		story:
+			"This was where my career as a developer started. One of my main pieces of work was making ERPNext and Zoho work together: I built the go-between software (middleware) that passed customer and HR details across in real time. I connected ERPNext to WhatsApp Business, Shopify and Unicommerce, so new leads and orders arrived automatically instead of being typed in. Frappe’s built-in email had limits, so I built a separate email app in React that brought the team’s email into the ERP.",
+		highlights: [
+			"Added secure DocuSign sign-in (OAuth) so documents could be signed inside approval workflows",
+			"Set up event-driven workflows and scheduled jobs to automate routine business tasks",
+		],
+		tech: ["Python", "ERPNext", "Frappe", "React", "REST APIs", "OAuth"],
+	},
+];
+
+export const skills: SkillGroup[] = [
+	{
+		category: "ERP & Accounting",
+		skills: [
+			"Frappe",
+			"ERPNext",
+			"Accounting integrations",
+			"GL / reporting",
+			"Payroll",
+			"Ind AS 116",
+			"GST / TDS",
+		],
+	},
+	{ category: "Languages", skills: ["Python", "JavaScript", "SQL"] },
+	{
+		category: "Backend & APIs",
+		skills: ["FastAPI", "REST integrations", "Payment gateways"],
+	},
+	{ category: "Data", skills: ["MariaDB", "PostgreSQL", "Redis"] },
+	{
+		category: "AI & Tooling",
+		skills: ["LLM APIs", "AI-assisted engineering workflows"],
+	},
+	{ category: "Frontend", skills: ["React", "Next.js", "Tailwind"] },
+];
+
+export const education = {
+	degree: "Bachelor of Vocation in Software Development",
+	school: "Maharshi Dayanand University",
+	grade: "8.6/10",
+};

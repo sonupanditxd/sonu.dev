@@ -1,0 +1,20 @@
+---
+title: Connecting a Client’s EMR System to ERPNext
+description: An accounting integration that brings a US jewellery client’s EMR data into ERPNext across US dollars, euros, Ethiopian birr and other currencies, taken from analysis to production.
+date: "2026-06-01"
+published: true
+---
+
+## The problem
+
+A US-based jewellery client needed the data in its EMR system to reach its accounts in ERPNext. Invoices, journal entries, the cost of goods sold and payment matching all had to land correctly. The business deals in US dollars, euros, Ethiopian birr and other currencies, so every amount also had to be right in the right currency. And records could change after they were first sent.
+
+## What I did
+
+I owned it from start to finish: working out what was needed, building it and taking it to production. Once it was running, I rebuilt it as a sync engine driven by settings, so handling a new kind of record is a configuration change, not new code. It notices when a record has changed and, if it was already posted, cancels the old entry and creates a fresh one so the books stay clean.
+
+## What changed
+
+It’s my largest project so far, and it went all the way to production. Afterwards I handed it over to new team members and walked them through how it works.
+
+**Stack:** Python, Frappe, ERPNext, MariaDB, REST APIs
