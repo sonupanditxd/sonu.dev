@@ -22,7 +22,7 @@ export type Profile = {
 };
 
 export type DatePoint = {
-	/** ISO year-month for <time dateTime>; omitted while still a placeholder. */
+	/** ISO date or year-month for <time dateTime>. */
 	iso?: string;
 	label: string;
 };
@@ -129,8 +129,7 @@ export const experiences: Experience[] = [
 		role: "Software Engineer – Applied AI & Backend Systems",
 		company: "Cyfuture India Pvt Ltd",
 		start: { iso: "2024-07", label: "Jul 2024" },
-		// TODO(owner): replace with the real end date and add its ISO year-month.
-		end: { label: "[CYFUTURE END DATE]" },
+		end: { iso: "2025-12-22", label: "Dec 2025" },
 		highlights: [
 			"Led development of a RAG-based enterprise knowledge platform using LangChain, the Qdrant vector database and LLM APIs, architected as modular FastAPI microservices.",
 			"Architected and deployed enterprise ERP solutions on Frappe Framework and ERPNext serving 4,000+ users.",
