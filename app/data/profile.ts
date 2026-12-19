@@ -106,7 +106,7 @@ export const profile: Profile = {
 	],
 	currentRole: { title: "Software Developer", company: "8848 Digital LLP" },
 	about: [
-		"I’m a software developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023. My clients work in jewellery and bullion, e-commerce and logistics, and in 2026 I spent more than 1,800 hours across 12 projects.",
+		"I’m Software Developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps, payment gateways and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023, from an ERP used by 8,000+ people at a government PSU to a QuickBooks sync backed by 797 automated tests. The clients I work with are in jewellery and bullion, e-commerce and logistics, and in 2026 I delivered work across 12 projects.",
 		"The part I enjoy most is the detective work: making every balance match, finding out exactly why a number is wrong, and making sure problems show up instead of hiding.",
 	],
 	email: "sonukumarcode@gmail.com",
