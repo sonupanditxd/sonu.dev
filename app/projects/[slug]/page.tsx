@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allProjects } from "contentlayer/generated";
 import { Mdx } from "@/app/components/mdx";
+import { profile } from "@/app/data/profile";
 import { Header } from "./header";
 import "./mdx.css";
 import { ReportView } from "./view";
@@ -37,7 +38,8 @@ export function generateMetadata({ params }: Props): Metadata {
 	const project = findPublished(params.slug);
 	if (!project) return {};
 	return {
-		title: project.title,
+		// Absolute: the projects layout's string title stops the root template.
+		title: { absolute: `${project.title} | ${profile.name}` },
 		description: project.description,
 		alternates: { canonical: `/projects/${project.slug}` },
 	};
