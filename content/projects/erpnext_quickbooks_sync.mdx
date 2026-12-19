@@ -3,6 +3,7 @@ title: Keeping ERPNext and QuickBooks Online in Sync
 description: A two-way sync between ERPNext and QuickBooks Online for sales, purchases, banking, multi-currency and US sales tax, backed by 797 tests and a balance check across both systems.
 date: "2026-12-01"
 published: true
+repository: "8848digital/quickbooks_connector"
 ---
 
 ## The problem
@@ -20,3 +21,5 @@ I ran the development with AI coding assistants under rules I set: every change 
 The sync is backed by 797 automated tests. I tested every flow on a sandbox, and all balances matched except one known sample-data record. When the two systems disagree, the balance check shows it, and failures can be fixed instead of going unnoticed. I wrote a runbook for go-live: a step-by-step plan for switching over, and for rolling back if needed.
 
 **Stack:** Python, Frappe v15, ERPNext, QuickBooks Online API
+
+**Open source:** [github.com/8848digital/quickbooks_connector](https://github.com/8848digital/quickbooks_connector)
