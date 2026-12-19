@@ -6,20 +6,44 @@ published: true
 repository: "8848digital/quickbooks_connector"
 ---
 
+Many businesses run operations in ERPNext while their accountant works in QuickBooks Online. Keeping two sets of books in step by hand is slow and error-prone. I built a Frappe app that keeps them in sync automatically. Documents submitted in ERPNext reach QuickBooks within seconds, and entries made in QuickBooks are pulled back every five minutes. A balance check confirms that both systems agree for every customer, vendor and bank account.
+
 ## The problem
 
-A business kept its accounts in two places: ERPNext, the software it runs on, and QuickBooks Online, a widely used accounting app. Every sale, purchase and bank entry had to appear in both, in more than one currency, with US sales tax handled correctly. The tricky part is that a change made on one side can bounce back and forth forever, and a record that quietly fails lets the two sets of books drift apart.
+Every sale, purchase and bank entry had to appear in both systems, often in more than one currency, with US sales tax split correctly by tax authority. Two things make this harder than it looks:
 
-## What I did
+- **Loops.** A change copied from one side can bounce back and forth forever, creating duplicates.
+- **Silent drift.** A record that fails quietly lets the two sets of books slowly stop matching, and nobody notices until month-end.
 
-Starting from an existing connector, I designed and directed a full two-way sync, in Python on Frappe (the framework ERPNext is built on). It handles conflicts when the same record changes on both sides, and it has loop prevention, so a change it copies across isn’t copied back again. I added a balance check that compares the two systems, a dashboard showing what synced and what didn’t, and one-click retry for anything that failed.
+## What I built
 
-I ran the development with AI coding assistants under rules I set: every change starts from an issue, runs on a separate test site, any data repair is tried as a dry run and needs my approval, and I review and merge every pull request myself.
+Starting from an existing connector, I designed and directed a full two-way sync in Python on Frappe, the framework ERPNext is built on.
 
-## What changed
+- **Coverage:** sales invoices, credit notes, POS receipts and payments; bills, bill payments, expenses and supplier advances; journals, bank transfers and deposits.
+- **Real-world accounting:** discounts, freight, US sales tax by authority, multi-currency payments with exchange gains and losses, credit-note matching, and cancel-and-amend.
+- **Safe by design:** edits, voids and deletes are followed in both directions. If the same record changes on both sides, the system that created it wins and both versions are kept. Records pulled in are never pushed back, so nothing loops.
+- **Failures you can see:** a Sync Dashboard showing what synced and what didn't, Sync Issues with a plain-language reason, one-click retry, and automatic retries.
+- **Balance check:** compares every customer, vendor and bank balance across both systems.
+- **API gaps handled:** where QuickBooks' API can't do something, such as voiding a payment, the connector uses a documented workaround.
 
-The sync is backed by 797 automated tests. I tested every flow on a sandbox, and all balances matched except one known sample-data record. When the two systems disagree, the balance check shows it, and failures can be fixed instead of going unnoticed. I wrote a runbook for go-live: a step-by-step plan for switching over, and for rolling back if needed.
+## How I worked
 
-**Stack:** Python, Frappe v15, ERPNext, QuickBooks Online API
+I ran development with an AI coding assistant as a pair engineer, under rules I set and enforced:
+
+- Every change starts from a GitHub issue.
+- Tests run only on a separate test site.
+- Any data repair runs as a dry run first and needs my approval.
+- I review every pull request and make every merge myself.
+
+End-to-end rehearsals on a QuickBooks sandbox caught real bugs. Each was logged as an issue with exact reproduction steps, not patched over.
+
+## Results
+
+- **797 automated tests** passing.
+- Every flow tested end to end on a sandbox, with all balances matching except one known sample-data record.
+- Failures surface on the dashboard and can be fixed, instead of going unnoticed.
+- A go-live runbook with a step-by-step cut-over plan and a rollback plan, plus a user wiki and troubleshooting guides.
+
+**Stack:** Python, Frappe v15, ERPNext, QuickBooks Online API, PyTest
 
 **Open source:** [github.com/8848digital/quickbooks_connector](https://github.com/8848digital/quickbooks_connector)

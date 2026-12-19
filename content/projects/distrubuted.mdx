@@ -1,80 +1,47 @@
 ---
-title: Distributed Python Microservices with Kubernetes
-description: A Python-based microservices system featuring JWT authentication, API gateway, RabbitMQ messaging, MongoDB storage, and Kubernetes deployments.
+title: Distributed Media Service on Kubernetes
+description: A Python microservices system with JWT authentication, an API gateway, file storage in MongoDB GridFS and event-driven messaging over RabbitMQ, deployed on Kubernetes. Built to learn distributed system design.
 date: "2025-03-20"
-url: https://github.com/sonupanditxd/distributed-python-k8s/
+url: https://github.com/sonupanditxd/Distributed-Media-Service
 published: true
-repository: sonupanditxd/distributed-python-k8s
+repository: sonupanditxd/Distributed-Media-Service
 ---
+
 ![Architecture Diagram](/image.png)
+
+I built this project to learn how a system is split into small services that run independently and talk to each other, and how those services are deployed and scaled on Kubernetes. Users sign in through an auth service, upload files through an API gateway, and the gateway hands the work off to background services through a RabbitMQ queue instead of doing everything in one request.
+
+## How it works
+
 ![Service Overview](/image-3.png)
+
+1. **Sign in:** the auth service checks the user's credentials and returns a JWT.
+2. **Upload:** the API gateway validates the token, stores the file in MongoDB GridFS, and publishes a message to RabbitMQ.
+3. **Process in the background:** a worker service picks the message off the queue and processes the file, so uploads stay fast even when processing is slow.
+
+## What I built
+
+- **Auth service:** issues and validates JWTs, with user records in a relational database.
+- **API gateway:** the single entry point that routes requests, checks tokens and handles file uploads.
+- **File storage:** MongoDB GridFS for storing large files in chunks.
+- **Messaging:** RabbitMQ queues that decouple the gateway from background processing.
+- **Kubernetes deployment:** each service is containerised with Docker and deployed on Kubernetes, with RabbitMQ running as a StatefulSet and the gateway exposed through an Ingress.
+
 ![Kubernetes Setup](/image-4.png)
 
-**Distributed Python Microservices with Kubernetes** is a fully containerized and scalable microservices architecture built using **Python (FastAPI)** and orchestrated with **Kubernetes**. The system includes core services like authentication, API gateway, async messaging with RabbitMQ, and file storage using MongoDB GridFS.
+## What I learned
 
----
+- Splitting responsibilities into services with clear boundaries.
+- Synchronous (HTTP) versus asynchronous (queue-based) communication, and when to use each.
+- Writing Kubernetes manifests: Deployments, Services, ConfigMaps, Secrets, StatefulSets and Ingress.
+- Why stateful pieces like a message broker need different handling from stateless services.
 
-## 📌 Features
+## What I'd build next
 
-- 🔐 **Auth Service** – JWT-based user authentication
-- 🌐 **API Gateway** – Centralized routing for services
-- 📨 **RabbitMQ** – Event-driven asynchronous communication
-- 🗄 **MongoDB & GridFS** – Document & file storage
-- 🔄 **Interservice Communication** – HTTP and Event-based
-- ☸️ **Kubernetes** – Scalable deployment using StatefulSet, Ingress
+- A converter service that consumes the queue and processes uploaded media
+- A notification service that tells users when their file is ready
+- Health checks, automated tests and a CI pipeline
 
----
+**Stack:** Python, Flask, JWT, MongoDB GridFS, MySQL, RabbitMQ, Docker, Kubernetes
 
-## 🚀 Setup & Installation
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/sonupanditxd/distributed-python-k8s.git
-cd distributed-python-k8s
-```
-
-### 2. Start with Docker Compose
-
-```bash
-docker-compose up --build
-```
-
-### 3. Deploy to Kubernetes
-
-```bash
-kubectl apply -f k8s/
-```
-
----
-
-## 🏗️ Architecture Overview
-
-- **Auth Service**: JWT-based authentication and user session management
-- **API Gateway**: Request routing and API aggregation
-- **Converter Service**: Handles transformation or computation logic
-- **Notification Service**: Manages email/SMS notifications via events
-
----
-
-## 🛠 Technologies Used
-
-- 🚀 **FastAPI (Python)**
-- 🐳 **Docker** & ☸️ **Kubernetes**
-- 📬 **RabbitMQ**
-- 🍃 **MongoDB** with **GridFS**
-- 🔗 **gRPC** and **REST APIs** for service communication
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to fork the project, submit pull requests, or open issues.
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**.
-
-> Developed by [Sonu Kumar](https://github.com/sonupanditxd) to demonstrate scalable, event-driven microservice architecture using Python and Kubernetes.
+**Source:** [github.com/sonupanditxd/Distributed-Media-Service](https://github.com/sonupanditxd/Distributed-Media-Service)
