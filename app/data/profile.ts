@@ -30,11 +30,10 @@ export type Experience = {
   role: string;
   company: string;
   location: string;
-  /** Display string, e.g. "Jul 2024 – Present". */
-  period: string;
-  /** ISO year-month for <time dateTime>; end is undefined while current. */
-  start: string;
-  end?: string;
+  /** ISO year-month (for <time dateTime>) plus display label. */
+  start: { iso: string; label: string };
+  /** Undefined while this is the current role. */
+  end?: { iso: string; label: string };
   type: string;
   summary: string;
   highlights: string[];
@@ -94,8 +93,7 @@ export const experiences: Experience[] = [
     role: "Software Engineer – Applied AI & Backend Systems",
     company: "Cyfuture India Pvt Ltd",
     location: "Noida, India",
-    period: "Jul 2024 – Present",
-    start: "2024-07",
+    start: { iso: "2024-07", label: "Jul 2024" },
     type: "Full-time",
     summary:
       "RAG-based enterprise knowledge platforms and ERP solutions for government PSU clients.",
@@ -123,9 +121,8 @@ export const experiences: Experience[] = [
     role: "Software Developer",
     company: "Extension Technologies Pvt Ltd",
     location: "Delhi, India",
-    period: "Jul 2023 – Jun 2024",
-    start: "2023-07",
-    end: "2024-06",
+    start: { iso: "2023-07", label: "Jul 2023" },
+    end: { iso: "2024-06", label: "Jun 2024" },
     type: "Full-time",
     summary:
       "Middleware and integrations for ERPNext and Zoho, with automated workflow systems.",

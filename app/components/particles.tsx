@@ -27,16 +27,27 @@ export default function Particles({
 	const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
 	const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1;
 
+	const rafId = useRef<number | null>(null);
+	const reducedMotion = useRef(false);
+
 	useEffect(() => {
 		if (canvasRef.current) {
 			context.current = canvasRef.current.getContext("2d");
 		}
+		reducedMotion.current = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
 		initCanvas();
-		animate();
+		if (!reducedMotion.current) {
+			animate();
+		}
 		window.addEventListener("resize", initCanvas);
 
 		return () => {
 			window.removeEventListener("resize", initCanvas);
+			if (rafId.current !== null) {
+				window.cancelAnimationFrame(rafId.current);
+			}
 		};
 	}, []);
 
@@ -150,6 +161,11 @@ export default function Particles({
 		const particleCount = quantity;
 		for (let i = 0; i < particleCount; i++) {
 			const circle = circleParams();
+			// With reduced motion we draw a single static frame, so show each
+			// particle at its final opacity instead of fading it in.
+			if (reducedMotion.current) {
+				circle.alpha = circle.targetAlpha;
+			}
 			drawCircle(circle);
 		}
 	};
@@ -223,7 +239,7 @@ export default function Particles({
 				);
 			}
 		});
-		window.requestAnimationFrame(animate);
+		rafId.current = window.requestAnimationFrame(animate);
 	};
 
 	return (

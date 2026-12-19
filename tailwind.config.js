@@ -41,8 +41,13 @@ module.exports = {
 				title: "title 3s ease-out forwards",
 				"fade-left": "fade-left 3s ease-in-out forwards",
 				"fade-right": "fade-right 3s ease-in-out forwards",
+				"hero-in": "hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both",
 			},
 			keyframes: {
+				"hero-in": {
+					"0%": { opacity: "0", transform: "translateY(12px)" },
+					"100%": { opacity: "1", transform: "translateY(0)" },
+				},
 				"fade-in": {
 					"0%": {
 						opacity: "0%",
