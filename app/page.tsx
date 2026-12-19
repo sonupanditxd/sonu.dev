@@ -25,7 +25,7 @@ export default function Home() {
 				Skip to content
 			</a>
 			<Navigation />
-			<main id="main">
+			<main id="main" className="pb-20 sm:pb-24">
 				<Hero />
 				<About />
 				<Highlights />

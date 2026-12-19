@@ -20,7 +20,7 @@ export function buttonClass(variant: keyof typeof variants): string {
 export const linkClass = `rounded-sm underline decoration-zinc-600 underline-offset-4 transition-colors duration-200 hover:text-zinc-100 hover:decoration-zinc-300 ${focusRing}`;
 
 export const sectionClass =
-	"mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-20 lg:px-8 sm:py-24";
+	"mx-auto w-full max-w-5xl scroll-mt-24 px-6 pt-20 lg:px-8 sm:pt-24";
 
 export const sectionTitleClass =
 	"font-display text-2xl tracking-tight text-zinc-100 sm:text-3xl";

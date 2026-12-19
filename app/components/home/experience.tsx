@@ -35,7 +35,7 @@ export function Experience() {
 									: "border-zinc-200 bg-zinc-200"
 							}`}
 						/>
-						<p className="text-sm text-zinc-500">
+						<p className="text-sm text-zinc-400">
 							<DateLabel point={job.start} />
 							{" – "}
 							{job.end ? <DateLabel point={job.end} /> : "Present"}

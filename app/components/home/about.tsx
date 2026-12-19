@@ -20,7 +20,7 @@ export function About() {
 					width={480}
 					height={480}
 					sizes="(min-width: 768px) 15rem, 12rem"
-					className="row-start-1 aspect-square w-48 rounded-xl border border-zinc-800 object-cover md:row-auto md:mt-14 md:w-full"
+					className="aspect-square w-40 rounded-xl border border-zinc-800 object-cover sm:w-48 md:mt-14 md:w-full"
 				/>
 			</div>
 		</section>

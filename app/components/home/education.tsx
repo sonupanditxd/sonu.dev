@@ -6,7 +6,7 @@ export function Education() {
 		<section
 			id="education"
 			aria-labelledby="education-title"
-			className="mx-auto w-full max-w-5xl scroll-mt-24 px-6 lg:px-8"
+			className="mx-auto w-full max-w-5xl scroll-mt-24 px-6 pt-16 lg:px-8"
 		>
 			<h2 id="education-title" className={sectionTitleClass}>
 				Education

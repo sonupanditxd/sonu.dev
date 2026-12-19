@@ -11,8 +11,12 @@ export function Hero() {
 			className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-gradient-to-tl from-black via-zinc-600/20 to-black"
 		>
 			<Particles className="absolute inset-0 -z-10" quantity={80} />
+			<div
+				aria-hidden="true"
+				className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-black"
+			/>
 			<div className="mx-auto w-full max-w-5xl px-6 pb-16 pt-32 lg:px-8">
-				<div className="max-w-3xl animate-hero-in motion-reduce:animate-none">
+				<div className="max-w-4xl animate-hero-in motion-reduce:animate-none">
 					<h1
 						id="hero-title"
 						className="font-display text-5xl leading-none tracking-tight text-zinc-50 sm:text-7xl md:text-8xl"

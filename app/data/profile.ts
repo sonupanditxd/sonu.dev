@@ -47,7 +47,7 @@ export const profile: Profile = {
 		"Software Engineer · Frappe / ERPNext · Accounting integrations and AI-assisted engineering",
 	currentRole: { title: "ERPNext Developer", company: "8848 Digital LLP" },
 	about:
-		"I'm a Frappe/ERPNext engineer at 8848 Digital LLP, where I build integrations and accounting modules for clients in healthcare, jewellery and bullion, e-commerce and logistics. In 2026 I logged over 1,800 hours across 12 projects. My largest was an end-to-end EMR ↔ ERPNext accounting integration that I took from analysis to production and then handed over to new team members. I also designed and directed a two-way ERPNext ↔ QuickBooks Online sync covering sales, purchases, banking, multi-currency and US sales tax, backed by 797 tests, a balance check across both systems, and a go-live runbook with rollback. I like hard data problems: reconciling every balance, tracing every mismatch to its root cause, and making failures visible instead of silent.",
+		"I’m a Frappe/ERPNext engineer at 8848 Digital LLP, where I build integrations and accounting modules for clients in healthcare, jewellery and bullion, e-commerce and logistics. In 2026 I logged over 1,800 hours across 12 projects. My largest was an end-to-end EMR ↔ ERPNext accounting integration that I took from analysis to production and then handed over to new team members. I also designed and directed a two-way ERPNext ↔ QuickBooks Online sync covering sales, purchases, banking, multi-currency and US sales tax, backed by 797 tests, a balance check across both systems, and a go-live runbook with rollback. I like hard data problems: reconciling every balance, tracing every mismatch to its root cause, and making failures visible instead of silent.",
 	email: "sonukumarcode@gmail.com",
 	cvPath: "/sonu_kumar.pdf",
 	photo: { src: "/profile.jpeg", alt: "Portrait of Sonu Kumar" },
@@ -156,7 +156,7 @@ export const experiences: Experience[] = [
 		highlights: [
 			"Developed middleware for ERPNext and Zoho integration, delivering CRM/HRMS metadata in real time to auto-rendered UIs.",
 			"Integrated WhatsApp Business, Shopify and Unicommerce APIs for automated lead and order synchronisation.",
-			"Built an email application with React, Vite and shadcn/ui to work around Frappe's IMAP/POP3 limitations, centralising email inside the ERP.",
+			"Built an email application with React, Vite and shadcn/ui to work around Frappe’s IMAP/POP3 limitations, centralising email inside the ERP.",
 		],
 		tech: ["Python", "ERPNext", "Frappe", "React", "REST APIs", "OAuth"],
 	},

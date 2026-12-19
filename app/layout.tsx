@@ -48,6 +48,7 @@ export const metadata: Metadata = {
 			"max-snippet": -1,
 		},
 	},
+	themeColor: "#000000",
 	icons: {
 		shortcut: "/favicon.png",
 	},
