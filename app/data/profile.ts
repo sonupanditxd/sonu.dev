@@ -195,12 +195,6 @@ export const skills: string[] = [
 	"PostgreSQL",
 ];
 
-export const education = {
-	degree: "Bachelor of Vocation in Software Development",
-	school: "Maharshi Dayanand University",
-	grade: "8.6/10",
-};
-
 export type Service = { title: string; body: string };
 
 export const services: Service[] = [

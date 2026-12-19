@@ -1,4 +1,4 @@
-import { education, profile } from "@/app/data/profile";
+import { profile } from "@/app/data/profile";
 
 export function PersonJsonLd() {
 	const data = {
@@ -10,7 +10,6 @@ export function PersonJsonLd() {
 		description: profile.description,
 		jobTitle: profile.currentRole.title,
 		worksFor: { "@type": "Organization", name: profile.currentRole.company },
-		alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
 		sameAs: profile.socials
 			.filter((s) => s.href.startsWith("https://"))
 			.map((s) => s.href),
