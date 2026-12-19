@@ -20,7 +20,7 @@ export default function Home() {
 			<PersonJsonLd />
 			<a
 				href="#main"
-				className="sr-only rounded-md bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
+				className="sr-only rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white focus:not-sr-only dark:bg-zinc-100 dark:text-zinc-950 focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
 			>
 				Skip to content
 			</a>

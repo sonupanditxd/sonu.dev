@@ -4,8 +4,11 @@
 
 @layer base {
 	html {
-		color-scheme: dark;
+		color-scheme: light;
 		/* Keep anchor targets and keyboard focus clear of the fixed header. */
 		scroll-padding-top: 6rem;
+	}
+	html.dark {
+		color-scheme: dark;
 	}
 }

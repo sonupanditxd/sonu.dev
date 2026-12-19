@@ -4,8 +4,8 @@ import { linkClass } from "./styles";
 
 export function Footer() {
 	return (
-		<footer className="border-t border-zinc-800/80">
-			<div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-10 text-sm text-zinc-400 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+		<footer className="border-t border-zinc-200 dark:border-zinc-800/80">
+			<div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-10 text-sm text-zinc-600 dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between lg:px-8">
 				<p>
 					© {new Date().getFullYear()} {profile.name}
 				</p>
@@ -28,7 +28,7 @@ export function Footer() {
 						<a
 							href={profile.cvPath}
 							download
-							className={`${linkClass} inline-flex items-center gap-1.5 text-zinc-300`}
+							className={`${linkClass} inline-flex items-center gap-1.5 text-zinc-900 dark:text-zinc-300`}
 						>
 							<Download aria-hidden="true" className="h-3.5 w-3.5" />
 							Download CV

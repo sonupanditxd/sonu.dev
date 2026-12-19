@@ -9,11 +9,11 @@ export function ContactCta() {
 			aria-labelledby="contact-title"
 			className={sectionClass}
 		>
-			<div className="rounded-2xl border border-zinc-800 bg-zinc-950 px-6 py-10 sm:px-10 sm:py-12">
+			<div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 px-6 py-10 sm:px-10 sm:py-12">
 				<h2 id="contact-title" className={sectionTitleClass}>
 					Get in touch
 				</h2>
-				<p className="mt-4 max-w-prose text-base leading-relaxed text-zinc-400">
+				<p className="mt-4 max-w-prose text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
 					Email is the quickest way to reach me. You can also find me on GitHub,
 					LinkedIn and X.
 				</p>

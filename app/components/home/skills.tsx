@@ -11,13 +11,13 @@ export function Skills() {
 			<h2 id="skills-title" className={sectionTitleClass}>
 				Skills
 			</h2>
-			<dl className="mt-10 divide-y divide-zinc-800/80 border-y border-zinc-800/80">
+			<dl className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800/80 dark:border-zinc-800/80">
 				{skills.map((group) => (
 					<div
 						key={group.category}
 						className="grid gap-3 py-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6"
 					>
-						<dt className="text-sm font-medium text-zinc-200">
+						<dt className="text-sm font-medium text-zinc-900 dark:text-zinc-200">
 							{group.category}
 						</dt>
 						<dd>

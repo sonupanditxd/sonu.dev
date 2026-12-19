@@ -10,7 +10,7 @@ export function About() {
 					<h2 id="about-title" className={sectionTitleClass}>
 						About
 					</h2>
-					<p className="mt-6 max-w-prose text-base leading-relaxed text-zinc-400 sm:text-lg sm:leading-relaxed">
+					<p className="mt-6 max-w-prose text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg sm:leading-relaxed">
 						{profile.about}
 					</p>
 				</div>
@@ -20,7 +20,7 @@ export function About() {
 					width={480}
 					height={480}
 					sizes="(min-width: 768px) 15rem, 12rem"
-					className="aspect-square w-40 rounded-xl border border-zinc-800 object-cover sm:w-48 md:mt-14 md:w-full"
+					className="aspect-square w-40 rounded-xl border border-zinc-200 object-cover dark:border-zinc-800 sm:w-48 md:mt-14 md:w-full"
 				/>
 			</div>
 		</section>

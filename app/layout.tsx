@@ -3,6 +3,7 @@ import { Inter } from "@next/font/google";
 import LocalFont from "@next/font/local";
 import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
+import { ThemeProvider } from "./components/theme-provider";
 import { profile } from "./data/profile";
 
 const title = `${profile.name} — Software Engineer (Frappe / ERPNext)`;
@@ -48,7 +49,10 @@ export const metadata: Metadata = {
 			"max-snippet": -1,
 		},
 	},
-	themeColor: "#000000",
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#fafafa" },
+		{ media: "(prefers-color-scheme: dark)", color: "#000000" },
+	],
 	icons: {
 		shortcut: "/favicon.png",
 	},
@@ -70,16 +74,20 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" className={[inter.variable, calSans.variable].join(" ")}>
+		<html
+			lang="en"
+			className={[inter.variable, calSans.variable].join(" ")}
+			suppressHydrationWarning
+		>
 			<head>
 				<Analytics />
 			</head>
 			<body
-				className={`bg-black ${
+				className={`bg-zinc-50 text-zinc-900 antialiased dark:bg-black dark:text-zinc-100 ${
 					process.env.NODE_ENV === "development" ? "debug-screens" : ""
 				}`}
 			>
-				{children}
+				<ThemeProvider>{children}</ThemeProvider>
 			</body>
 		</html>
 	);

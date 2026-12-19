@@ -21,7 +21,7 @@ export function Experience() {
 				Experience
 			</h2>
 
-			<ol className="mt-10 border-l border-zinc-800">
+			<ol className="mt-10 border-l border-zinc-200 dark:border-zinc-800">
 				{experiences.map((job) => (
 					<li
 						key={`${job.company}-${job.start.iso}`}
@@ -31,21 +31,23 @@ export function Experience() {
 							aria-hidden="true"
 							className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border ${
 								job.end
-									? "border-zinc-600 bg-black"
-									: "border-zinc-200 bg-zinc-200"
+									? "border-zinc-400 bg-zinc-50 dark:border-zinc-600 dark:bg-black"
+									: "border-zinc-900 bg-zinc-900 dark:border-zinc-200 dark:bg-zinc-200"
 							}`}
 						/>
-						<p className="text-sm text-zinc-400">
+						<p className="text-sm text-zinc-600 dark:text-zinc-400">
 							<DateLabel point={job.start} />
 							{" – "}
 							{job.end ? <DateLabel point={job.end} /> : "Present"}
 						</p>
-						<h3 className="mt-1 text-lg font-semibold text-zinc-100">
+						<h3 className="mt-1 text-lg font-semibold text-zinc-950 dark:text-zinc-100">
 							{job.role}
 						</h3>
-						<p className="text-sm text-zinc-400">{job.company}</p>
+						<p className="text-sm text-zinc-600 dark:text-zinc-400">
+							{job.company}
+						</p>
 
-						<ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-400 marker:text-zinc-600">
+						<ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 marker:text-zinc-400 dark:marker:text-zinc-600">
 							{job.highlights.map((item) => (
 								<li key={item}>{item}</li>
 							))}
