@@ -5,7 +5,9 @@ import { Experience } from "./components/home/experience";
 import { Highlights } from "./components/home/highlights";
 import { Skills } from "./components/home/skills";
 import { Education } from "./components/home/education";
-import { ContactCta } from "./components/home/contact-cta";
+import { ContactCard } from "./components/home/contact-card";
+import { WhatIDo } from "./components/home/what-i-do";
+import { HowIWork } from "./components/home/how-i-work";
 import { Footer } from "./components/home/footer";
 import { PersonJsonLd } from "./components/home/person-json-ld";
 import type { Metadata } from "next";
@@ -28,11 +30,13 @@ export default function Home() {
 			<main id="main" className="pb-20 sm:pb-24">
 				<Hero />
 				<About />
+				<WhatIDo />
+				<HowIWork />
 				<Highlights />
 				<Experience />
 				<Skills />
 				<Education />
-				<ContactCta />
+				<ContactCard />
 			</main>
 			<Footer />
 		</>

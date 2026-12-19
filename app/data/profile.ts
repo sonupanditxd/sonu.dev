@@ -9,10 +9,21 @@ export type SocialLink = {
 
 export type Profile = {
 	name: string;
-	/** Used for the page description and structured data. */
-	headline: string;
-	/** Plain-English line shown under the name in the hero. */
-	heroLine: string;
+	/** Meta description and structured data; matches the hero intro. */
+	description: string;
+	hero: {
+		status: string;
+		/** Headline in two sentences; the second is set in italics. */
+		headline: [string, string];
+		intro: string;
+	};
+	/** Shown in the hero's profile.json terminal. */
+	based: string;
+	years: string;
+	stack: string[];
+	delivers: string[];
+	/** Freelance hours, in IST. */
+	hours: { days: string; time: string };
 	/** Current role. Kept in one place so it can be changed later. */
 	currentRole: { title: string; company: string };
 	/** About section, one string per paragraph. */
@@ -49,10 +60,20 @@ export type SkillGroup = { category: string; skills: string[] };
 
 export const profile: Profile = {
 	name: "Sonu Kumar",
-	headline:
-		"Software Developer · Frappe / ERPNext · Accounting integrations and AI-assisted engineering",
+	description:
+		"I build Frappe integrations and automations that move money data between your tools, with every transaction traced and every balance checked.",
+	hero: {
+		status: "available for freelance",
+		headline: ["Stop reconciling by hand.", "Let your systems do it."],
+		intro:
+			"I build Frappe integrations and automations that move money data between your tools, with every transaction traced and every balance checked. What used to take your team days now runs on its own.",
+	},
+	based: "Gurugram",
+	years: "3.5+",
+	stack: ["frappe", "react", "fastapi"],
+	delivers: ["integrations", "automations", "reconciliation"],
+	hours: { days: "Mon – Fri", time: "8:00 PM – 9:00 AM IST" },
 	currentRole: { title: "Software Developer", company: "8848 Digital LLP" },
-	heroLine: "I connect business systems and make sure their accounts add up.",
 	about: [
 		"I’m a software developer at 8848 Digital LLP. ERPNext is the business software many companies use to run their accounts, stock and sales. I build the parts that connect it to other systems, like accounting apps and online marketplaces, and I make sure the numbers stay right. I’ve been building business software since 2023. My clients work in jewellery and bullion, e-commerce and logistics, and in 2026 I spent more than 1,800 hours across 12 projects.",
 		"The part I enjoy most is the detective work: making every balance match, finding out exactly why a number is wrong, and making sure problems show up instead of hiding.",
@@ -199,3 +220,40 @@ export const education = {
 	school: "Maharshi Dayanand University",
 	grade: "8.6/10",
 };
+
+export type Service = { title: string; body: string };
+
+export const services: Service[] = [
+	{
+		title: "Frappe & ERPNext integrations",
+		body: "Your ERP, plugged into everything: accounting apps, payment gateways, marketplaces and shipping.",
+	},
+	{
+		title: "Finance automation & reconciliation",
+		body: "Books that balance themselves. Mismatches caught before your accountant does.",
+	},
+	{
+		title: "Custom Frappe apps & reports",
+		body: "Modules, reports and print formats shaped around how your team actually works.",
+	},
+];
+
+export type Step = { number: string; title: string; body: string };
+
+export const steps: Step[] = [
+	{
+		number: "01",
+		title: "Audit",
+		body: "I find exactly where your numbers break.",
+	},
+	{
+		number: "02",
+		title: "Build with proof",
+		body: "Tests, dry runs and a balance check on every change.",
+	},
+	{
+		number: "03",
+		title: "Go live, zero drama",
+		body: "A step-by-step launch plan, with a rollback ready.",
+	},
+];

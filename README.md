@@ -32,7 +32,7 @@ pages/api/incr.ts        Edge function that increments project view counts
 
 ## Editing content
 
-- **Profile, highlights, experience, skills, education:** edit `app/data/profile.ts`. The current role (title and company) is the `currentRole` field.
+- **Hero, services, process, highlights, experience, skills, education, freelance hours:** edit `app/data/profile.ts`. The current role (title and company) is the `currentRole` field.
 - **Projects:** add or edit an `.mdx` file in `content/projects/`. Set `published: true` in the frontmatter to list it.
 - **Social preview image:** `public/og.png` (1200×630).
 

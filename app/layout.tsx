@@ -10,7 +10,7 @@ import { ThemeProvider } from "./components/theme-provider";
 import { profile } from "./data/profile";
 
 const title = `${profile.name} — Software Developer`;
-const description = `${profile.headline}. ${profile.currentRole.title} at ${profile.currentRole.company}.`;
+const description = profile.description;
 
 export const metadata: Metadata = {
 	metadataBase: new URL(profile.siteUrl),

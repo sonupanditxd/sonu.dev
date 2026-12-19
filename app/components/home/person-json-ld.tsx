@@ -7,7 +7,7 @@ export function PersonJsonLd() {
 		name: profile.name,
 		url: profile.siteUrl,
 		image: `${profile.siteUrl}${profile.photo.src}`,
-		description: profile.headline,
+		description: profile.description,
 		jobTitle: profile.currentRole.title,
 		worksFor: { "@type": "Organization", name: profile.currentRole.company },
 		alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
